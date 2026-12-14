@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5° Año — Diseño y Adobe Photoshop | Informática</title>
+    <title>5° Año — Diseño y Adobe Photoshop | Instituto Tecnológico San Bonifacio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,9 +14,11 @@
     <header class="navbar">
         <div class="navbar-inner">
             <a href="index.html" class="brand">
-                <span class="brand-mark">INF</span>
-                <span>Informática</span>
-                <span class="brand-path">/5to</span>
+                <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo del Instituto Tecnológico San Bonifacio" class="brand-logo">
+                <span class="brand-text">
+                    <span class="brand-inst">Instituto Tecnológico San Bonifacio</span>
+                    <span class="brand-dept">Departamento de Informática</span>
+                </span>
             </a>
             <nav class="nav-links" aria-label="Navegación principal">
                 <a href="index.html" class="nav-link">Inicio</a>
@@ -25,289 +27,366 @@
                 <a href="3ro.html" class="nav-link">3° Año</a>
                 <a href="5to.html" class="nav-link active">5° Año</a>
             </nav>
-            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema de color">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-                <span class="theme-label">Claro</span>
-            </button>
         </div>
     </header>
 
-    <div class="layout">
-        <aside class="sidebar">
-            <div class="sidebar-group">
-                <div class="sidebar-title">Contenido del curso</div>
-                <ul class="sidebar-nav">
-                    <li><a href="#propositos">Qué se busca enseñar</a></li>
-                    <li><a href="#recursos">Recursos en Drive</a></li>
-                    <li><a href="#unidad-1">01. Imagen Digital y Entorno</a></li>
-                    <li><a href="#unidad-2">02. Capas y Selecciones</a></li>
-                    <li><a href="#unidad-3">03. Máscaras y Recortes</a></li>
-                    <li><a href="#unidad-4">04. Retoque y Color</a></li>
-                    <li><a href="#unidad-5">05. Composición y Proyecto</a></li>
-                </ul>
-            </div>
-            <div class="sidebar-group">
-                <div class="sidebar-title">Accesos en Drive</div>
-                <ul class="sidebar-nav">
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Guía del Curso</span><span>↗</span></a></li>
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Modelos de Ejercitación</span><span>↗</span></a></li>
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Archivos Base e Imágenes</span><span>↗</span></a></li>
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma</span><span>↗</span></a></li>
-                    <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
-                </ul>
-            </div>
-        </aside>
-
-        <main class="content">
+    <div class="course-shell">
+        <div class="course-topbar">
             <nav class="breadcrumb" aria-label="Ruta de navegación">
                 <a href="index.html">inicio</a>
                 <span class="breadcrumb-sep">/</span>
                 <span>cursos</span>
                 <span class="breadcrumb-sep">/</span>
-                <span>5to</span>
+                <span>5° Año</span>
             </nav>
+            <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true" aria-controls="course-sidebar">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M9 3v18"/>
+                </svg>
+                <span class="sidebar-toggle-label">Ocultar índice</span>
+            </button>
+        </div>
 
-            <header class="course-header">
-                <span class="year-badge">5° AÑO · MÓDULO 05</span>
-                <h1>Diseño y Adobe Photoshop</h1>
-                <p>Edición profesional de imágenes mapa de bits, flujo de trabajo no destructivo, retoque fotográfico y comunicación visual.</p>
-            </header>
-
-            <section id="propositos" class="course-overview">
-                <h2>¿Qué se busca enseñar?</h2>
-                <p>Que los estudiantes comprendan la naturaleza de la imagen digital y desarrollen criterio estético y técnico en Adobe Photoshop: trabajar de forma ordenada y no destructiva mediante capas y máscaras, realizar selecciones precisas, corregir color e iluminación y producir piezas gráficas listas para web o impresión.</p>
-                <div class="content-pills">
-                    <span class="content-pill">Imagen Mapa de Bits</span>
-                    <span class="content-pill">Capas y Modos de Fusión</span>
-                    <span class="content-pill">Selecciones</span>
-                    <span class="content-pill">Máscaras</span>
-                    <span class="content-pill">Retoque Fotográfico</span>
-                    <span class="content-pill">Composición Gráfica</span>
+        <div id="course-layout" class="layout">
+            <aside id="course-sidebar" class="sidebar" aria-label="Índice del curso">
+                <div class="sidebar-group">
+                    <div class="sidebar-title">Contenido del curso</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="#propositos">Qué se busca enseñar</a></li>
+                        <li><a href="#recursos">Material y Guías</a></li>
+                        <li><a href="#unidad-1">01. Imagen Digital y Entorno</a></li>
+                        <li><a href="#unidad-2">02. Capas y Selecciones</a></li>
+                        <li><a href="#unidad-3">03. Máscaras y Recortes</a></li>
+                        <li><a href="#unidad-4">04. Retoque y Color</a></li>
+                        <li><a href="#unidad-5">05. Composición y Proyecto</a></li>
+                    </ul>
                 </div>
-            </section>
+                <div class="sidebar-group">
+                    <div class="sidebar-title">Accesos en Drive</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Guía del Curso</span><span>↗</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Modelos de Ejercitación</span><span>↗</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Archivos Base e Imágenes</span><span>↗</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma</span><span>↗</span></a></li>
+                        <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
+                    </ul>
+                </div>
+            </aside>
 
-            <div class="schedule-banner">
-                <div class="schedule-banner-main">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2"/>
-                        <path d="M16 2v4M8 2v4M3 10h18"/>
-                    </svg>
-                    <div class="schedule-banner-text">
-                        <strong>Cronograma de 5° Año en Google Drive</strong>
-                        <span>Consultá el calendario de clases, prácticas de taller, entregas de piezas y proyecto final.</span>
+            <main class="content">
+                <header class="course-header">
+                    <span class="year-badge">5° AÑO · MÓDULO 05</span>
+                    <h1>Diseño y Adobe Photoshop</h1>
+                    <p>Edición profesional de imágenes mapa de bits, flujo de trabajo no destructivo, retoque fotográfico y comunicación visual.</p>
+                </header>
+
+                <section id="propositos" class="course-overview">
+                    <h2>¿Qué se busca enseñar?</h2>
+                    <p>Que los estudiantes comprendan la naturaleza de la imagen digital y desarrollen criterio estético y técnico en Adobe Photoshop: trabajar de forma ordenada y no destructiva mediante capas y máscaras, realizar selecciones precisas, corregir color e iluminación y producir piezas gráficas listas para web o impresión.</p>
+                    <div class="content-pills">
+                        <span class="content-pill">Imagen Mapa de Bits</span>
+                        <span class="content-pill">Capas y Modos de Fusión</span>
+                        <span class="content-pill">Selecciones</span>
+                        <span class="content-pill">Máscaras</span>
+                        <span class="content-pill">Retoque Fotográfico</span>
+                        <span class="content-pill">Composición Gráfica</span>
+                    </div>
+                </section>
+
+                <div class="schedule-banner">
+                    <div class="schedule-banner-main">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                        <div class="schedule-banner-text">
+                            <strong>Cronograma de 5° Año en Google Drive</strong>
+                            <span>Consultá el calendario de clases, prácticas de taller, entregas de piezas y proyecto final.</span>
+                        </div>
+                    </div>
+                    <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-primary">Abrir Cronograma ↗</a>
+                </div>
+
+                <section id="recursos" class="resources-block">
+                    <div class="course-section-head">
+                        <h2>Trabajos Prácticos y Material en Drive</h2>
+                    </div>
+
+                    <div class="accordion is-open">
+                        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-rec-5to">
+                            <span class="accordion-title-wrap">
+                                <span class="accordion-code">DRIVE</span>
+                                <span class="accordion-title">Guía de trabajo, modelos y archivos base</span>
+                            </span>
+                            <span class="accordion-right">
+                                <span class="accordion-meta">3 recursos</span>
+                                <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div id="panel-rec-5to" class="accordion-panel">
+                            <div class="accordion-panel-inner">
+                                <div class="accordion-body">
+                                    <ul class="resource-list">
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">PDF · GUÍA</span>
+                                                    <span class="resource-title">Guía de Trabajo</span>
+                                                </div>
+                                                <p class="resource-desc">Documento guía con la teoría, explicaciones paso a paso y consignas del curso.</p>
+                                            </div>
+                                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="resource-link">Abrir en Drive ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · MODELOS</span>
+                                                    <span class="resource-title">Modelos de Ejercitación</span>
+                                                </div>
+                                                <p class="resource-desc">Carpeta con composiciones resueltas y modelos de referencia para comparar resultados.</p>
+                                            </div>
+                                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · INSUMOS</span>
+                                                    <span class="resource-title">Archivos Base e Imágenes</span>
+                                                </div>
+                                                <p class="resource-desc">Fotografías en alta resolución, archivos PSD base e insumos para las prácticas.</p>
+                                            </div>
+                                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="course-section-head">
+                    <h2>Unidades y Contenidos</h2>
+                    <div class="accordion-controls">
+                        <button type="button" id="expand-all" class="btn-subtle">Expandir todo</button>
+                        <button type="button" id="collapse-all" class="btn-subtle">Contraer todo</button>
                     </div>
                 </div>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">
-                    <span>Abrir Cronograma</span>
-                    <span>↗</span>
-                </a>
-            </div>
 
-            <section id="recursos" class="resources-section">
-                <div class="section-header">
-                    <h2 class="section-label">Material y Recursos del Curso en Drive</h2>
-                    <span class="section-meta">3 ACCESOS PRINCIPALES</span>
+                <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas o unidades (ej: capas, máscaras, retoque)...">
+                    <kbd class="search-kbd">/</kbd>
                 </div>
-                <div class="resource-grid">
-                    <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="resource-card">
-                        <div>
-                            <div class="resource-card-top">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                                </svg>
-                                <span class="resource-type">PDF · GUÍA</span>
-                            </div>
-                            <h3>Guía de Trabajo</h3>
-                            <p>Documento guía con la teoría, explicaciones paso a paso y consignas del curso.</p>
-                        </div>
-                        <span class="resource-cta">
-                            <span>Abrir en Drive</span>
-                            <span>↗</span>
+                <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+
+                <section id="unidad-1" class="accordion unit is-open">
+                    <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-u1">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">01</span>
+                            <span class="accordion-title">Fundamentos de Imagen Digital y Entorno</span>
                         </span>
-                    </a>
-
-                    <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="resource-card res-secondary">
-                        <div>
-                            <div class="resource-card-top">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M9 11l3 3L22 4"/>
-                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                                </svg>
-                                <span class="resource-type">DRIVE · MODELOS</span>
-                            </div>
-                            <h3>Modelos de Ejercitación</h3>
-                            <p>Carpeta con composiciones resueltas y modelos de referencia para comparar resultados.</p>
-                        </div>
-                        <span class="resource-cta">
-                            <span>Abrir carpeta</span>
-                            <span>↗</span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
                         </span>
-                    </a>
-
-                    <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="resource-card">
-                        <div>
-                            <div class="resource-card-top">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                                </svg>
-                                <span class="resource-type">DRIVE · INSUMOS</span>
+                    </button>
+                    <div id="panel-u1" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Comprensión técnica del píxel, resolución, formatos y organización del espacio de trabajo en Photoshop.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">1.1</span>Mapa de Bits, Resolución (PPP) y Modos de Color</div>
+                                            <p class="topic-summary">Diferencia entre imagen raster y vectorial, RGB vs. CMYK y elección de formatos (PSD, JPG, PNG).</p>
+                                        </div>
+                                        <span class="topic-tag">IMAGEN DIGITAL</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">1.2</span>Interfaz, Mesa de Trabajo y Transformaciones</div>
+                                            <p class="topic-summary">Paneles principales, zoom, guías, reglas y transformación libre respetando proporciones.</p>
+                                        </div>
+                                        <span class="topic-tag">ENTORNO PS</span>
+                                    </li>
+                                </ul>
                             </div>
-                            <h3>Archivos Base e Imágenes</h3>
-                            <p>Fotografías en alta resolución, archivos PSD base e insumos para las prácticas.</p>
                         </div>
-                        <span class="resource-cta">
-                            <span>Abrir carpeta</span>
-                            <span>↗</span>
+                    </div>
+                </section>
+
+                <section id="unidad-2" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u2">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">02</span>
+                            <span class="accordion-title">Trabajo con Capas y Selecciones</span>
                         </span>
-                    </a>
-                </div>
-            </section>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u2" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Estructura de proyectos por capas y recorte limpio de objetos o personas.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.1</span>Capas, Grupos, Opacidad y Modos de Fusión</div>
+                                            <p class="topic-summary">Orden jerárquico, bloqueo, objetos inteligentes y fusión visual (Multiplicar, Trama, Superponer).</p>
+                                        </div>
+                                        <span class="topic-tag">CAPAS</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.2</span>Herramientas de Selección y Perfeccionar Bordes</div>
+                                            <p class="topic-summary">Marco, lazo, selección rápida, selección de sujeto y ajuste fino en cabello o bordes complejos.</p>
+                                        </div>
+                                        <span class="topic-tag">SELECCIONES</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <div class="section-header">
-                <h2 class="section-label">Desglose de Temas y Unidades</h2>
-                <span class="section-meta">5 UNIDADES · 10 TEMAS</span>
-            </div>
+                <section id="unidad-3" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u3">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">03</span>
+                            <span class="accordion-title">Máscaras y Recortes No Destructivos</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u3" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Ocultar y revelar sectores sin borrar información original para lograr integraciones naturales.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">3.1</span>Máscaras de Capa y Transiciones con Degradado</div>
+                                            <p class="topic-summary">Pintar en blanco y negro sobre máscaras, bordes suavizados y doble exposición básica.</p>
+                                        </div>
+                                        <span class="topic-tag">MÁSCARAS</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">3.2</span>Máscaras de Recorte y Fotomontaje</div>
+                                            <p class="topic-summary">Contener imágenes dentro de formas o tipografías e integrar elementos con sombras coherentes.</p>
+                                        </div>
+                                        <span class="topic-tag">FOTOMONTAJE</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <div class="search-wrap">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"/>
-                    <path d="M21 21l-4.35-4.35"/>
-                </svg>
-                <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas, unidades o actividades (ej: capas, máscaras, retoque)...">
-                <kbd class="search-kbd">/</kbd>
-            </div>
-            <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+                <section id="unidad-4" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u4">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">04</span>
+                            <span class="accordion-title">Retoque Fotográfico y Corrección de Color</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u4" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Mejora de iluminación, contraste, tono y limpieza de imperfecciones manteniendo textura natural.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">4.1</span>Capas de Ajuste (Niveles, Curvas y Tono/Saturación)</div>
+                                            <p class="topic-summary">Corrección no destructiva de exposición, balance de color y creación de atmósferas cromáticas.</p>
+                                        </div>
+                                        <span class="topic-tag">COLOR · AJUSTES</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">4.2</span>Restauración con Pincel Corrector y Tampón de Clonar</div>
+                                            <p class="topic-summary">Eliminación de objetos no deseados, relleno según contenido y retoque limpio de superficies.</p>
+                                        </div>
+                                        <span class="topic-tag">RETOQUE</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <section id="unidad-1" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">01</span>
-                    <h2>Fundamentos de Imagen Digital y Entorno</h2>
-                </div>
-                <p class="unit-desc">Comprensión técnica del píxel, resolución, formatos y organización del espacio de trabajo en Photoshop.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">1.1</span>Mapa de Bits, Resolución (PPP) y Modos de Color</div>
-                            <div class="topic-summary">Diferencia entre imagen raster y vectorial, RGB vs. CMYK y elección de formatos (PSD, JPG, PNG).</div>
+                <section id="unidad-5" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u5">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">05</span>
+                            <span class="accordion-title">Composición Gráfica y Proyecto Final</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u5" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Integración de imagen, tipografía y jerarquía visual en piezas comunicacionales reales.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">5.1</span>Tipografía, Estilos de Capa y Jerarquía Visual</div>
+                                            <p class="topic-summary">Combinación de fuentes, legibilidad, sombreados sutiles y armado de afiches o portadas.</p>
+                                        </div>
+                                        <span class="topic-tag">COMPOSICIÓN</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">5.2</span>Proyecto Integrador: Pieza Gráfica y Exportación</div>
+                                            <p class="topic-summary">Desarrollo de campaña o póster completo desde el boceto hasta la exportación optimizada.</p>
+                                        </div>
+                                        <span class="topic-tag">PROYECTO FINAL</span>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
-                        <span class="topic-tag">IMAGEN DIGITAL</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">1.2</span>Interfaz, Mesa de Trabajo y Transformaciones</div>
-                            <div class="topic-summary">Paneles principales, zoom, guías, reglas y transformación libre respetando proporciones.</div>
-                        </div>
-                        <span class="topic-tag">ENTORNO PS</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-2" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">02</span>
-                    <h2>Trabajo con Capas y Selecciones</h2>
-                </div>
-                <p class="unit-desc">Estructura de proyectos por capas y recorte limpio de objetos o personas.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.1</span>Capas, Grupos, Opacidad y Modos de Fusión</div>
-                            <div class="topic-summary">Orden jerárquico, bloqueo, objetos inteligentes y fusión visual (Multiplicar, Trama, Superponer).</div>
-                        </div>
-                        <span class="topic-tag">CAPAS</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.2</span>Herramientas de Selección y Perfeccionar Bordes</div>
-                            <div class="topic-summary">Marco, lazo, selección rápida, selección de sujeto y ajuste fino en cabello o bordes complejos.</div>
-                        </div>
-                        <span class="topic-tag">SELECCIONES</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-3" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">03</span>
-                    <h2>Máscaras y Recortes No Destructivos</h2>
-                </div>
-                <p class="unit-desc">Ocultar y revelar sectores sin borrar información original para lograr integraciones naturales.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">3.1</span>Máscaras de Capa y Transiciones con Degradado</div>
-                            <div class="topic-summary">Pintar en blanco y negro sobre máscaras, bordes suavizados y doble exposición básica.</div>
-                        </div>
-                        <span class="topic-tag">MÁSCARAS</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">3.2</span>Máscaras de Recorte y Fotomontaje</div>
-                            <div class="topic-summary">Contener imágenes dentro de formas o tipografías e integrar elementos con sombras coherentes.</div>
-                        </div>
-                        <span class="topic-tag">FOTOMONTAJE</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-4" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">04</span>
-                    <h2>Retoque Fotográfico y Corrección de Color</h2>
-                </div>
-                <p class="unit-desc">Mejora de iluminación, contraste, tono y limpieza de imperfecciones manteniendo textura natural.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">4.1</span>Capas de Ajuste (Niveles, Curvas y Tono/Saturación)</div>
-                            <div class="topic-summary">Corrección no destructiva de exposición, balance de color y creación de atmósferas cromáticas.</div>
-                        </div>
-                        <span class="topic-tag">COLOR · AJUSTES</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">4.2</span>Restauración con Pincel Corrector y Tampón de Clonar</div>
-                            <div class="topic-summary">Eliminación de objetos no deseados, relleno según contenido y retoque limpio de superficies.</div>
-                        </div>
-                        <span class="topic-tag">RETOQUE</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-5" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">05</span>
-                    <h2>Composición Gráfica y Proyecto Final</h2>
-                </div>
-                <p class="unit-desc">Integración de imagen, tipografía y jerarquía visual en piezas comunicacionales reales.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">5.1</span>Tipografía, Estilos de Capa y Jerarquía Visual</div>
-                            <div class="topic-summary">Combinación de fuentes, legibilidad, sombreados sutiles y armado de afiches o portadas.</div>
-                        </div>
-                        <span class="topic-tag">COMPOSICIÓN</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">5.2</span>Proyecto Integrador: Pieza Gráfica y Exportación</div>
-                            <div class="topic-summary">Desarrollo de campaña o póster completo desde el boceto hasta la exportación optimizada.</div>
-                        </div>
-                        <span class="topic-tag">PROYECTO FINAL</span>
-                    </li>
-                </ul>
-            </section>
-        </main>
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <span>↑</span>
+        <span>Volver arriba</span>
+    </button>
 
     <footer>
         <div class="footer-inner">
-            <span>5° Año · Diseño y Adobe Photoshop — Departamento de Informática</span>
-            <span class="footer-mono">INF / 5TO.HTML</span>
+            <span>5° Año · Diseño y Adobe Photoshop — Instituto Tecnológico San Bonifacio</span>
+            <span class="footer-mono">INF / 5TO</span>
         </div>
     </footer>
 

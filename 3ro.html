@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3° Año — Excel Avanzado y Código | Informática</title>
+    <title>3° Año — Excel Avanzado y Código | Instituto Tecnológico San Bonifacio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,9 +14,11 @@
     <header class="navbar">
         <div class="navbar-inner">
             <a href="index.html" class="brand">
-                <span class="brand-mark">INF</span>
-                <span>Informática</span>
-                <span class="brand-path">/3ro</span>
+                <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo del Instituto Tecnológico San Bonifacio" class="brand-logo">
+                <span class="brand-text">
+                    <span class="brand-inst">Instituto Tecnológico San Bonifacio</span>
+                    <span class="brand-dept">Departamento de Informática</span>
+                </span>
             </a>
             <nav class="nav-links" aria-label="Navegación principal">
                 <a href="index.html" class="nav-link">Inicio</a>
@@ -25,335 +27,411 @@
                 <a href="3ro.html" class="nav-link active">3° Año</a>
                 <a href="5to.html" class="nav-link">5° Año</a>
             </nav>
-            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema de color">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-                <span class="theme-label">Claro</span>
-            </button>
         </div>
     </header>
 
-    <div class="layout">
-        <aside class="sidebar">
-            <div class="sidebar-group">
-                <div class="sidebar-title">Contenido del curso</div>
-                <ul class="sidebar-nav">
-                    <li><a href="#propositos">Qué se busca enseñar</a></li>
-                    <li><a href="#recursos">Recursos en Drive</a></li>
-                    <li><a href="#unidad-1">01. Planillas en Profundidad</a></li>
-                    <li><a href="#unidad-2">02. Funciones Lógicas y Búsqueda</a></li>
-                    <li><a href="#unidad-3">03. Funciones en Código</a></li>
-                    <li><a href="#unidad-4">04. Listas y Colecciones</a></li>
-                    <li><a href="#unidad-5">05. Proyecto Integrador</a></li>
-                </ul>
-            </div>
-            <div class="sidebar-group">
-                <div class="sidebar-title">Accesos en Drive</div>
-                <ul class="sidebar-nav">
-                    <li><a href="https://drive.google.com/file/d/176PhjSm_F6xpyeM3P1XsejpvScq3arKW/view?usp=drive_link" target="_blank" rel="noopener"><span>Consignas Guía 1</span><span>↗</span></a></li>
-                    <li><a href="https://drive.google.com/drive/folders/1FWJ3jg_FoERTwpkmszAtr7QZhYNJo983?usp=drive_link" target="_blank" rel="noopener"><span>Archivos Guía 1</span><span>↗</span></a></li>
-                    <li><a href="https://drive.google.com/file/d/14sBPHRqd01JbRx4SxjwQXbrLdxG5Q-tj/view?usp=drive_link" target="_blank" rel="noopener"><span>Consignas Guía 2</span><span>↗</span></a></li>
-                    <li><a href="https://drive.google.com/drive/folders/1pmX29Rk4g3oFWkVk_QRD4Mys58Uw8gkH?usp=drive_link" target="_blank" rel="noopener"><span>Archivos Guía 2</span><span>↗</span></a></li>
-                    <li><a href="https://drive.google.com/drive/folders/1_Fuo74_UG_Kj8fXtrpZUeLxxSohRGydn?usp=drive_link" target="_blank" rel="noopener"><span>Resueltos Guía 2</span><span>↗</span></a></li>
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma</span><span>↗</span></a></li>
-                    <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
-                </ul>
-            </div>
-        </aside>
-
-        <main class="content">
+    <div class="course-shell">
+        <div class="course-topbar">
             <nav class="breadcrumb" aria-label="Ruta de navegación">
                 <a href="index.html">inicio</a>
                 <span class="breadcrumb-sep">/</span>
                 <span>cursos</span>
                 <span class="breadcrumb-sep">/</span>
-                <span>3ro</span>
+                <span>3° Año</span>
             </nav>
-
-            <header class="course-header">
-                <span class="year-badge">3° AÑO · MÓDULO 03</span>
-                <h1>Excel Avanzado y Código</h1>
-                <p>Análisis y automatización de datos en planillas de cálculo junto con programación estructurada mediante funciones y listas.</p>
-            </header>
-
-            <section id="propositos" class="course-overview">
-                <h2>¿Qué se busca enseñar?</h2>
-                <p>Que los estudiantes dominen Excel como herramienta de modelado y análisis de información —usando referencias, fórmulas condicionales, búsquedas y gráficos— y den el salto hacia la programación estructurada escribiendo código modular con funciones reutilizables y listas.</p>
-                <div class="content-pills">
-                    <span class="content-pill">Referencias Absolutas y Relativas</span>
-                    <span class="content-pill">Formato Condicional</span>
-                    <span class="content-pill">Funciones Lógicas (SI, Y, O)</span>
-                    <span class="content-pill">Búsquedas (BUSCARV / BUSCARX)</span>
-                    <span class="content-pill">Funciones y Parámetros</span>
-                    <span class="content-pill">Listas y Recorridos</span>
-                </div>
-            </section>
-
-            <div class="schedule-banner">
-                <div class="schedule-banner-main">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2"/>
-                        <path d="M16 2v4M8 2v4M3 10h18"/>
-                    </svg>
-                    <div class="schedule-banner-text">
-                        <strong>Cronograma de 3° Año en Google Drive</strong>
-                        <span>Revisá el calendario de clases, trabajos prácticos de Excel y proyectos de programación.</span>
-                    </div>
-                </div>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">
-                    <span>Abrir Cronograma</span>
-                    <span>↗</span>
-                </a>
-            </div>
-
-            <section id="recursos" class="resources-section">
-                <div class="section-header">
-                    <h2 class="section-label">Material y Recursos del Curso en Drive</h2>
-                    <span class="section-meta">GUÍA 1 &amp; GUÍA 2 · 5 ACCESOS</span>
-                </div>
-
-                <div class="resource-group">
-                    <h3 class="resource-group-title">Guía 1</h3>
-                    <div class="resource-grid">
-                        <a href="https://drive.google.com/file/d/176PhjSm_F6xpyeM3P1XsejpvScq3arKW/view?usp=drive_link" target="_blank" rel="noopener" class="resource-card">
-                            <div>
-                                <div class="resource-card-top">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                                    </svg>
-                                    <span class="resource-type">PDF · GUÍA 1</span>
-                                </div>
-                                <h3>Consignas Guía 1</h3>
-                                <p>Documento con las actividades, consignas y pautas de resolución de la Guía 1.</p>
-                            </div>
-                            <span class="resource-cta">
-                                <span>Abrir en Drive</span>
-                                <span>↗</span>
-                            </span>
-                        </a>
-
-                        <a href="https://drive.google.com/drive/folders/1FWJ3jg_FoERTwpkmszAtr7QZhYNJo983?usp=drive_link" target="_blank" rel="noopener" class="resource-card res-secondary">
-                            <div>
-                                <div class="resource-card-top">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                                    </svg>
-                                    <span class="resource-type">DRIVE · GUÍA 1</span>
-                                </div>
-                                <h3>Archivos Guía 1</h3>
-                                <p>Carpeta con las planillas base y materiales necesarios para trabajar la Guía 1.</p>
-                            </div>
-                            <span class="resource-cta">
-                                <span>Abrir carpeta</span>
-                                <span>↗</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="resource-group">
-                    <h3 class="resource-group-title">Guía 2</h3>
-                    <div class="resource-grid">
-                        <a href="https://drive.google.com/file/d/14sBPHRqd01JbRx4SxjwQXbrLdxG5Q-tj/view?usp=drive_link" target="_blank" rel="noopener" class="resource-card">
-                            <div>
-                                <div class="resource-card-top">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                                    </svg>
-                                    <span class="resource-type">PDF · GUÍA 2</span>
-                                </div>
-                                <h3>Consignas Guía 2</h3>
-                                <p>Documento con los enunciados y ejercicios propuestos para la Guía 2.</p>
-                            </div>
-                            <span class="resource-cta">
-                                <span>Abrir en Drive</span>
-                                <span>↗</span>
-                            </span>
-                        </a>
-
-                        <a href="https://drive.google.com/drive/folders/1pmX29Rk4g3oFWkVk_QRD4Mys58Uw8gkH?usp=drive_link" target="_blank" rel="noopener" class="resource-card">
-                            <div>
-                                <div class="resource-card-top">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                                    </svg>
-                                    <span class="resource-type">DRIVE · INSUMOS</span>
-                                </div>
-                                <h3>Archivos para Trabajar Guía 2</h3>
-                                <p>Carpeta con los archivos base e insumos necesarios para resolver la Guía 2.</p>
-                            </div>
-                            <span class="resource-cta">
-                                <span>Abrir carpeta</span>
-                                <span>↗</span>
-                            </span>
-                        </a>
-
-                        <a href="https://drive.google.com/drive/folders/1_Fuo74_UG_Kj8fXtrpZUeLxxSohRGydn?usp=drive_link" target="_blank" rel="noopener" class="resource-card res-secondary">
-                            <div>
-                                <div class="resource-card-top">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M9 11l3 3L22 4"/>
-                                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                                    </svg>
-                                    <span class="resource-type">DRIVE · RESUELTOS</span>
-                                </div>
-                                <h3>Ejercicios Resueltos Guía 2</h3>
-                                <p>Carpeta con modelos y soluciones de referencia para verificar tus resultados.</p>
-                            </div>
-                            <span class="resource-cta">
-                                <span>Abrir carpeta</span>
-                                <span>↗</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <div class="section-header">
-                <h2 class="section-label">Desglose de Temas y Unidades</h2>
-                <span class="section-meta">5 UNIDADES · 10 TEMAS</span>
-            </div>
-
-            <div class="search-wrap">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"/>
-                    <path d="M21 21l-4.35-4.35"/>
+            <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true" aria-controls="course-sidebar">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M9 3v18"/>
                 </svg>
-                <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas, unidades o actividades (ej: BUSCARV, listas, funciones)...">
-                <kbd class="search-kbd">/</kbd>
-            </div>
-            <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+                <span class="sidebar-toggle-label">Ocultar índice</span>
+            </button>
+        </div>
 
-            <section id="unidad-1" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">01</span>
-                    <h2>Planillas de Cálculo en Profundidad</h2>
+        <div id="course-layout" class="layout">
+            <aside id="course-sidebar" class="sidebar" aria-label="Índice del curso">
+                <div class="sidebar-group">
+                    <div class="sidebar-title">Contenido del curso</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="#propositos">Qué se busca enseñar</a></li>
+                        <li><a href="#recursos">Guías y Trabajos Prácticos</a></li>
+                        <li><a href="#unidad-1">01. Planillas en Profundidad</a></li>
+                        <li><a href="#unidad-2">02. Funciones Lógicas y Búsqueda</a></li>
+                        <li><a href="#unidad-3">03. Funciones en Código</a></li>
+                        <li><a href="#unidad-4">04. Listas y Colecciones</a></li>
+                        <li><a href="#unidad-5">05. Proyecto Integrador</a></li>
+                    </ul>
                 </div>
-                <p class="unit-desc">Modelado confiable de tablas, control de errores de ingreso y visualización rápida de datos.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">1.1</span>Referencias Relativas, Absolutas y Mixtas</div>
-                            <div class="topic-summary">Fijación de celdas con el símbolo $, arrastre de fórmulas y cálculo entre distintas hojas.</div>
-                        </div>
-                        <span class="topic-tag">EXCEL · FÓRMULAS</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">1.2</span>Formato Condicional y Validación de Datos</div>
-                            <div class="topic-summary">Reglas visuales automáticas, escalas de color y listas desplegables para evitar errores de carga.</div>
-                        </div>
-                        <span class="topic-tag">EXCEL · DATOS</span>
-                    </li>
-                </ul>
-            </section>
+                <div class="sidebar-group">
+                    <div class="sidebar-title">Accesos en Drive</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="https://drive.google.com/file/d/176PhjSm_F6xpyeM3P1XsejpvScq3arKW/view?usp=drive_link" target="_blank" rel="noopener"><span>Consignas Guía 1</span><span>↗</span></a></li>
+                        <li><a href="https://drive.google.com/drive/folders/1FWJ3jg_FoERTwpkmszAtr7QZhYNJo983?usp=drive_link" target="_blank" rel="noopener"><span>Archivos Guía 1</span><span>↗</span></a></li>
+                        <li><a href="https://drive.google.com/file/d/14sBPHRqd01JbRx4SxjwQXbrLdxG5Q-tj/view?usp=drive_link" target="_blank" rel="noopener"><span>Consignas Guía 2</span><span>↗</span></a></li>
+                        <li><a href="https://drive.google.com/drive/folders/1pmX29Rk4g3oFWkVk_QRD4Mys58Uw8gkH?usp=drive_link" target="_blank" rel="noopener"><span>Archivos Guía 2</span><span>↗</span></a></li>
+                        <li><a href="https://drive.google.com/drive/folders/1_Fuo74_UG_Kj8fXtrpZUeLxxSohRGydn?usp=drive_link" target="_blank" rel="noopener"><span>Resueltos Guía 2</span><span>↗</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma</span><span>↗</span></a></li>
+                        <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
+                    </ul>
+                </div>
+            </aside>
 
-            <section id="unidad-2" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">02</span>
-                    <h2>Funciones Lógicas, de Búsqueda y Análisis</h2>
-                </div>
-                <p class="unit-desc">Automatización de criterios, cruce de tablas y construcción de resúmenes gráficos.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.1</span>Funciones Lógicas (SI, SI anidado, Y, O)</div>
-                            <div class="topic-summary">Evaluación de condiciones múltiples y funciones condicionales estadísticas (CONTAR.SI, SUMAR.SI).</div>
-                        </div>
-                        <span class="topic-tag">EXCEL · LÓGICA</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.2</span>Funciones de Búsqueda (BUSCARV / BUSCARX)</div>
-                            <div class="topic-summary">Relación entre tablas de catálogo y registros mediante búsqueda exacta y manejo de errores (SI.ERROR).</div>
-                        </div>
-                        <span class="topic-tag">EXCEL · BÚSQUEDA</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.3</span>Gráficos y Tablas Dinámicas</div>
-                            <div class="topic-summary">Agrupación y resumen de grandes volúmenes de registros con gráficos comparativos claros.</div>
-                        </div>
-                        <span class="topic-tag">EXCEL · ANÁLISIS</span>
-                    </li>
-                </ul>
-            </section>
+            <main class="content">
+                <header class="course-header">
+                    <span class="year-badge">3° AÑO · MÓDULO 03</span>
+                    <h1>Excel Avanzado y Código</h1>
+                    <p>Análisis y automatización de datos en planillas de cálculo junto con programación estructurada mediante funciones y listas.</p>
+                </header>
 
-            <section id="unidad-3" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">03</span>
-                    <h2>Programación Estructurada y Funciones</h2>
-                </div>
-                <p class="unit-desc">Descomposición de programas en bloques reutilizables, claros y fáciles de probar.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">3.1</span>Definición de Funciones y Modularización</div>
-                            <div class="topic-summary">Por qué dividir un programa en subproblemas, sintaxis básica e invocación de funciones.</div>
-                        </div>
-                        <span class="topic-tag">CÓDIGO · FUNCIONES</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">3.2</span>Parámetros, Argumentos y Retorno de Valores</div>
-                            <div class="topic-summary">Paso de datos a una función, alcance de variables locales y devolución de resultados con return.</div>
-                        </div>
-                        <span class="topic-tag">CÓDIGO · RETURN</span>
-                    </li>
-                </ul>
-            </section>
+                <section id="propositos" class="course-overview">
+                    <h2>¿Qué se busca enseñar?</h2>
+                    <p>Que los estudiantes dominen Excel como herramienta de modelado y análisis de información —usando referencias, fórmulas condicionales, búsquedas y gráficos— y den el salto hacia la programación estructurada escribiendo código modular con funciones reutilizables y listas.</p>
+                    <div class="content-pills">
+                        <span class="content-pill">Referencias Absolutas y Relativas</span>
+                        <span class="content-pill">Formato Condicional</span>
+                        <span class="content-pill">Funciones Lógicas (SI, Y, O)</span>
+                        <span class="content-pill">Búsquedas (BUSCARV / BUSCARX)</span>
+                        <span class="content-pill">Funciones y Parámetros</span>
+                        <span class="content-pill">Listas y Recorridos</span>
+                    </div>
+                </section>
 
-            <section id="unidad-4" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">04</span>
-                    <h2>Listas y Estructuras de Datos</h2>
+                <div class="schedule-banner">
+                    <div class="schedule-banner-main">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                        <div class="schedule-banner-text">
+                            <strong>Cronograma de 3° Año en Google Drive</strong>
+                            <span>Revisá el calendario de clases, trabajos prácticos de Excel y proyectos de programación.</span>
+                        </div>
+                    </div>
+                    <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-primary">Abrir Cronograma ↗</a>
                 </div>
-                <p class="unit-desc">Almacenamiento de colecciones de elementos y procesamiento automático mediante ciclos.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">4.1</span>Creación, Índices y Métodos de Listas</div>
-                            <div class="topic-summary">Acceso por posición, agregar, quitar y modificar elementos dentro de una lista.</div>
-                        </div>
-                        <span class="topic-tag">CÓDIGO · LISTAS</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">4.2</span>Recorrido, Filtrado y Búsqueda en Listas</div>
-                            <div class="topic-summary">Iteración con ciclos para calcular promedios, máximos, mínimos y filtrar elementos según criterio.</div>
-                        </div>
-                        <span class="topic-tag">CÓDIGO · RECORRIDO</span>
-                    </li>
-                </ul>
-            </section>
 
-            <section id="unidad-5" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">05</span>
-                    <h2>Proyecto Integrador de Código</h2>
-                </div>
-                <p class="unit-desc">Aplicación conjunta de funciones, condicionales, ciclos y listas en un problema completo.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">5.1</span>Trabajo Integrador: Sistema de Gestión en Consola</div>
-                            <div class="topic-summary">Diseño de menú interactivo, carga de datos en listas, consultas y reporte de estadísticas.</div>
+                <section id="recursos" class="resources-block">
+                    <div class="course-section-head">
+                        <h2>Guías y Trabajos Prácticos en Drive</h2>
+                    </div>
+
+                    <div class="accordion is-open">
+                        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-g1-3ro">
+                            <span class="accordion-title-wrap">
+                                <span class="accordion-code">GUÍA 1</span>
+                                <span class="accordion-title">Consignas y archivos de trabajo — Guía 1</span>
+                            </span>
+                            <span class="accordion-right">
+                                <span class="accordion-meta">2 recursos</span>
+                                <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div id="panel-g1-3ro" class="accordion-panel">
+                            <div class="accordion-panel-inner">
+                                <div class="accordion-body">
+                                    <ul class="resource-list">
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">PDF · GUÍA 1</span>
+                                                    <span class="resource-title">Consignas Guía 1</span>
+                                                </div>
+                                                <p class="resource-desc">Documento con las actividades, consignas y pautas de resolución de la Guía 1.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/file/d/176PhjSm_F6xpyeM3P1XsejpvScq3arKW/view?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir en Drive ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · GUÍA 1</span>
+                                                    <span class="resource-title">Archivos Guía 1</span>
+                                                </div>
+                                                <p class="resource-desc">Carpeta con las planillas base y materiales necesarios para trabajar la Guía 1.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/drive/folders/1FWJ3jg_FoERTwpkmszAtr7QZhYNJo983?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
-                        <span class="topic-tag">PROYECTO FINAL</span>
-                    </li>
-                </ul>
-            </section>
-        </main>
+                    </div>
+
+                    <div class="accordion is-open">
+                        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-g2-3ro">
+                            <span class="accordion-title-wrap">
+                                <span class="accordion-code">GUÍA 2</span>
+                                <span class="accordion-title">Consignas, archivos base y resueltos — Guía 2</span>
+                            </span>
+                            <span class="accordion-right">
+                                <span class="accordion-meta">3 recursos</span>
+                                <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div id="panel-g2-3ro" class="accordion-panel">
+                            <div class="accordion-panel-inner">
+                                <div class="accordion-body">
+                                    <ul class="resource-list">
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">PDF · GUÍA 2</span>
+                                                    <span class="resource-title">Consignas Guía 2</span>
+                                                </div>
+                                                <p class="resource-desc">Documento con los enunciados y ejercicios propuestos para la Guía 2.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/file/d/14sBPHRqd01JbRx4SxjwQXbrLdxG5Q-tj/view?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir en Drive ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · INSUMOS</span>
+                                                    <span class="resource-title">Archivos para Trabajar Guía 2</span>
+                                                </div>
+                                                <p class="resource-desc">Carpeta con los archivos base e insumos necesarios para resolver la Guía 2.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/drive/folders/1pmX29Rk4g3oFWkVk_QRD4Mys58Uw8gkH?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · RESUELTOS</span>
+                                                    <span class="resource-title">Ejercicios Resueltos Guía 2</span>
+                                                </div>
+                                                <p class="resource-desc">Carpeta con modelos y soluciones de referencia para verificar tus resultados.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/drive/folders/1_Fuo74_UG_Kj8fXtrpZUeLxxSohRGydn?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="course-section-head">
+                    <h2>Unidades y Contenidos</h2>
+                    <div class="accordion-controls">
+                        <button type="button" id="expand-all" class="btn-subtle">Expandir todo</button>
+                        <button type="button" id="collapse-all" class="btn-subtle">Contraer todo</button>
+                    </div>
+                </div>
+
+                <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas o unidades (ej: BUSCARV, listas, funciones)...">
+                    <kbd class="search-kbd">/</kbd>
+                </div>
+                <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+
+                <section id="unidad-1" class="accordion unit is-open">
+                    <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-u1">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">01</span>
+                            <span class="accordion-title">Planillas de Cálculo en Profundidad</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u1" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Modelado confiable de tablas, control de errores de ingreso y visualización rápida de datos.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">1.1</span>Referencias Relativas, Absolutas y Mixtas</div>
+                                            <p class="topic-summary">Fijación de celdas con el símbolo $, arrastre de fórmulas y cálculo entre distintas hojas.</p>
+                                        </div>
+                                        <span class="topic-tag">EXCEL · FÓRMULAS</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">1.2</span>Formato Condicional y Validación de Datos</div>
+                                            <p class="topic-summary">Reglas visuales automáticas, escalas de color y listas desplegables para evitar errores de carga.</p>
+                                        </div>
+                                        <span class="topic-tag">EXCEL · DATOS</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="unidad-2" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u2">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">02</span>
+                            <span class="accordion-title">Funciones Lógicas, de Búsqueda y Análisis</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">3 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u2" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Automatización de criterios, cruce de tablas y construcción de resúmenes gráficos.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.1</span>Funciones Lógicas (SI, SI anidado, Y, O)</div>
+                                            <p class="topic-summary">Evaluación de condiciones múltiples y funciones condicionales estadísticas (CONTAR.SI, SUMAR.SI).</p>
+                                        </div>
+                                        <span class="topic-tag">EXCEL · LÓGICA</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.2</span>Funciones de Búsqueda (BUSCARV / BUSCARX)</div>
+                                            <p class="topic-summary">Relación entre tablas de catálogo y registros mediante búsqueda exacta y manejo de errores (SI.ERROR).</p>
+                                        </div>
+                                        <span class="topic-tag">EXCEL · BÚSQUEDA</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.3</span>Gráficos y Tablas Dinámicas</div>
+                                            <p class="topic-summary">Agrupación y resumen de grandes volúmenes de registros con gráficos comparativos claros.</p>
+                                        </div>
+                                        <span class="topic-tag">EXCEL · ANÁLISIS</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="unidad-3" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u3">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">03</span>
+                            <span class="accordion-title">Programación Estructurada y Funciones</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u3" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Descomposición de programas en bloques reutilizables, claros y fáciles de probar.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">3.1</span>Definición de Funciones y Modularización</div>
+                                            <p class="topic-summary">Por qué dividir un programa en subproblemas, sintaxis básica e invocación de funciones.</p>
+                                        </div>
+                                        <span class="topic-tag">CÓDIGO · FUNCIONES</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">3.2</span>Parámetros, Argumentos y Retorno de Valores</div>
+                                            <p class="topic-summary">Paso de datos a una función, alcance de variables locales y devolución de resultados con return.</p>
+                                        </div>
+                                        <span class="topic-tag">CÓDIGO · RETURN</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="unidad-4" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u4">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">04</span>
+                            <span class="accordion-title">Listas y Estructuras de Datos</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u4" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Almacenamiento de colecciones de elementos y procesamiento automático mediante ciclos.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">4.1</span>Creación, Índices y Métodos de Listas</div>
+                                            <p class="topic-summary">Acceso por posición, agregar, quitar y modificar elementos dentro de una lista.</p>
+                                        </div>
+                                        <span class="topic-tag">CÓDIGO · LISTAS</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">4.2</span>Recorrido, Filtrado y Búsqueda en Listas</div>
+                                            <p class="topic-summary">Iteración con ciclos para calcular promedios, máximos, mínimos y filtrar elementos según criterio.</p>
+                                        </div>
+                                        <span class="topic-tag">CÓDIGO · RECORRIDO</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="unidad-5" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u5">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">05</span>
+                            <span class="accordion-title">Proyecto Integrador de Código</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">1 tema</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u5" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Aplicación conjunta de funciones, condicionales, ciclos y listas en un problema completo.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">5.1</span>Trabajo Integrador: Sistema de Gestión en Consola</div>
+                                            <p class="topic-summary">Diseño de menú interactivo, carga de datos en listas, consultas y reporte de estadísticas.</p>
+                                        </div>
+                                        <span class="topic-tag">PROYECTO FINAL</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <span>↑</span>
+        <span>Volver arriba</span>
+    </button>
 
     <footer>
         <div class="footer-inner">
-            <span>3° Año · Excel Avanzado y Código — Departamento de Informática</span>
-            <span class="footer-mono">INF / 3RO.HTML</span>
+            <span>3° Año · Excel Avanzado y Código — Instituto Tecnológico San Bonifacio</span>
+            <span class="footer-mono">INF / 3RO</span>
         </div>
     </footer>
 

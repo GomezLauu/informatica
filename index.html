@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informática | Portal de Cátedra</title>
+    <title>Informática | Instituto Tecnológico San Bonifacio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,9 +14,11 @@
     <header class="navbar">
         <div class="navbar-inner">
             <a href="index.html" class="brand">
-                <span class="brand-mark">INF</span>
-                <span>Informática</span>
-                <span class="brand-path">/portal</span>
+                <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo del Instituto Tecnológico San Bonifacio" class="brand-logo">
+                <span class="brand-text">
+                    <span class="brand-inst">Instituto Tecnológico San Bonifacio</span>
+                    <span class="brand-dept">Departamento de Informática</span>
+                </span>
             </a>
             <nav class="nav-links" aria-label="Navegación principal">
                 <a href="index.html" class="nav-link active">Inicio</a>
@@ -25,192 +27,175 @@
                 <a href="3ro.html" class="nav-link">3° Año</a>
                 <a href="5to.html" class="nav-link">5° Año</a>
             </nav>
-            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema de color">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-                <span class="theme-label">Claro</span>
-            </button>
         </div>
     </header>
 
-    <main class="home-container">
-        <section class="hero">
-            <div class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span>Ciclo Lectivo · Documentación de Cátedra</span>
+    <main>
+        <section class="band band-gray hero">
+            <div class="container hero-inner">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="eyebrow">Instituto Tecnológico San Bonifacio · Lomas de Zamora</span>
+                        <h1>Portal de Cátedra — Informática</h1>
+                        <p>Portal centralizado de apuntes de clase, guías de trabajos prácticos, cronogramas y recursos digitales para el ciclo lectivo. Seleccioná tu curso para acceder al material correspondiente.</p>
+                    </div>
+                    <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo Instituto Tecnológico San Bonifacio" class="hero-crest">
+                </div>
             </div>
-            <h1>Departamento de Informática</h1>
-            <p>Portal técnico de apuntes de clase, guías de trabajos prácticos, cronogramas y documentación de referencia. Seleccioná tu curso para acceder al programa y los archivos de cada unidad.</p>
         </section>
 
-        <div class="section-header">
-            <h2 class="section-label">Sobre la Asignatura y Pautas</h2>
-            <span class="section-meta">01 / ENCUADRE GENERAL</span>
-        </div>
-        <div class="info-grid">
-            <article class="info-card">
-                <div class="info-card-header">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-                    </svg>
-                    <h2>¿De qué trata la materia?</h2>
+        <section class="band band-white">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-label">Sobre la Asignatura y Pautas</h2>
+                    <span class="section-meta">01 / ENCUADRE GENERAL</span>
                 </div>
-                <p>Informática acompaña el recorrido escolar con un enfoque práctico y progresivo: desde el dominio del entorno digital y las herramientas de ofimática hasta el pensamiento computacional, la programación, el análisis de datos y el diseño gráfico.</p>
-                <p>Cada clase combina explicación conceptual breve con resolución práctica en laboratorio, respaldada por documentación técnica de consulta y actividades guiadas por unidad.</p>
-            </article>
+                <div class="info-columns">
+                    <article class="info-block">
+                        <h3>¿De qué trata la materia?</h3>
+                        <p>Informática acompaña el recorrido escolar con un enfoque práctico y progresivo: desde el dominio del entorno digital y las herramientas de ofimática hasta el pensamiento computacional, la programación, el análisis de datos y el diseño gráfico.</p>
+                        <p>Cada clase combina una breve explicación teórica con trabajo en laboratorio, apoyado por documentación de consulta y actividades guiadas para resolver paso a paso.</p>
+                    </article>
 
-            <article class="info-card">
-                <div class="info-card-header">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M9 11l3 3L22 4"/>
-                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                    </svg>
-                    <h2>Pautas de Trabajo y Evaluación</h2>
+                    <article class="info-block is-rules">
+                        <h3>Pautas de Trabajo y Evaluación</h3>
+                        <ul class="guideline-list">
+                            <li><strong>Uso del laboratorio:</strong> cuidar las computadoras, mantener el espacio ordenado y trabajar exclusivamente en las tareas asignadas.</li>
+                            <li><strong>Entregas y organización:</strong> guardar los archivos con nombre y apellido según las consignas y respetar las fechas del cronograma.</li>
+                            <li><strong>Evaluación continua:</strong> se valoran la participación en clase, los trabajos prácticos entregados y las instancias evaluativas por unidad.</li>
+                            <li><strong>Autonomía y consulta:</strong> leer primero la documentación del tema antes de comenzar cada actividad práctica.</li>
+                        </ul>
+                    </article>
                 </div>
-                <ul class="guideline-list">
-                    <li><strong>Uso del laboratorio:</strong> cuidar los equipos, mantener el puesto ordenado y trabajar exclusivamente sobre las consignas asignadas.</li>
-                    <li><strong>Entregas y nomenclatura:</strong> nombrar cada archivo con apellido, nombre y número de trabajo, respetando las fechas del cronograma.</li>
-                    <li><strong>Evaluación continua:</strong> se ponderan el trabajo en clase, las actividades entregadas en término y las instancias integradoras.</li>
-                    <li><strong>Lectura previa:</strong> consultar la documentación de cada tema antes de iniciar la actividad práctica correspondiente.</li>
+            </div>
+        </section>
+
+        <section class="band band-gray">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-label">Cursos y Programas</h2>
+                    <span class="section-meta">02 / 4 CURSOS</span>
+                </div>
+                <div class="course-grid">
+                    <a href="1ro.html" class="course-card">
+                        <div>
+                            <div class="course-card-top">
+                                <span class="year-badge">1° AÑO</span>
+                                <span class="course-code">1ro.html</span>
+                            </div>
+                            <h3>Fundamentos y Ofimática</h3>
+                            <p>Introducción a la informática, manejo del escritorio, gestión de archivos, mecanografía, PowerPoint, Word básico e inicio en programación.</p>
+                        </div>
+                        <span class="card-cta">Entrar al curso →</span>
+                    </a>
+
+                    <a href="2do.html" class="course-card">
+                        <div>
+                            <div class="course-card-top">
+                                <span class="year-badge">2° AÑO</span>
+                                <span class="course-code">2do.html</span>
+                            </div>
+                            <h3>Word Avanzado y Lógica</h3>
+                            <p>Maquetación profesional de documentos en Microsoft Word y desarrollo de estructuras condicionales y ciclos en programación.</p>
+                        </div>
+                        <span class="card-cta">Entrar al curso →</span>
+                    </a>
+
+                    <a href="3ro.html" class="course-card">
+                        <div>
+                            <div class="course-card-top">
+                                <span class="year-badge">3° AÑO</span>
+                                <span class="course-code">3ro.html</span>
+                            </div>
+                            <h3>Excel Avanzado y Código</h3>
+                            <p>Planillas de cálculo en profundidad, funciones lógicas y de búsqueda, y programación estructurada con funciones y listas.</p>
+                        </div>
+                        <span class="card-cta">Entrar al curso →</span>
+                    </a>
+
+                    <a href="5to.html" class="course-card">
+                        <div>
+                            <div class="course-card-top">
+                                <span class="year-badge">5° AÑO</span>
+                                <span class="course-code">5to.html</span>
+                            </div>
+                            <h3>Diseño y Adobe Photoshop</h3>
+                            <p>Edición de imágenes mapa de bits, capas, selecciones, máscaras, retoque fotográfico y composición gráfica.</p>
+                        </div>
+                        <span class="card-cta">Entrar al curso →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="band band-white">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-label">Información General de la Materia</h2>
+                    <span class="section-meta">03 / DOCUMENTOS DE CÁTEDRA</span>
+                </div>
+                <ul class="doc-list">
+                    <li>
+                        <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
+                            <span class="doc-title-wrap">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                                </svg>
+                                <span>Cronograma General del Ciclo Lectivo</span>
+                            </span>
+                            <span class="badge b-recurso">CRONOGRAMA</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
+                            <span class="doc-title-wrap">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                                </svg>
+                                <span>Pautas de Trabajo, Evaluación y Uso del Laboratorio</span>
+                            </span>
+                            <span class="badge b-apunte">REGLAMENTO</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
+                            <span class="doc-title-wrap">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="16 18 22 12 16 6"/>
+                                    <polyline points="8 6 2 12 8 18"/>
+                                </svg>
+                                <span>Herramientas y Software Gratuito para Practicar en Casa</span>
+                            </span>
+                            <span class="badge b-recurso">RECURSO</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
+                            <span class="doc-title-wrap">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <span>Carpeta General de Consultas y Entregas</span>
+                            </span>
+                            <span class="badge b-tp">DRIVE</span>
+                        </a>
+                    </li>
                 </ul>
-            </article>
-        </div>
-
-        <div class="section-header">
-            <h2 class="section-label">Cursos y Programas</h2>
-            <span class="section-meta">02 / 4 CURSOS ACTIVOS</span>
-        </div>
-        <div class="course-grid">
-            <a href="1ro.html" class="course-card">
-                <div>
-                    <div class="course-card-top">
-                        <span class="year-badge">1° AÑO</span>
-                        <span class="course-code">1ro.html</span>
-                    </div>
-                    <h2>Fundamentos y Ofimática</h2>
-                    <p>Introducción a la informática, manejo del escritorio, gestión de archivos, mecanografía, PowerPoint, Word básico e inicio en programación.</p>
-                </div>
-                <span class="card-cta">
-                    <span>Entrar al curso</span>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </span>
-            </a>
-
-            <a href="2do.html" class="course-card accent-secondary">
-                <div>
-                    <div class="course-card-top">
-                        <span class="year-badge">2° AÑO</span>
-                        <span class="course-code">2do.html</span>
-                    </div>
-                    <h2>Word Avanzado y Lógica</h2>
-                    <p>Maquetación profesional de documentos en Microsoft Word y desarrollo de estructuras condicionales y ciclos en programación.</p>
-                </div>
-                <span class="card-cta">
-                    <span>Entrar al curso</span>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </span>
-            </a>
-
-            <a href="3ro.html" class="course-card">
-                <div>
-                    <div class="course-card-top">
-                        <span class="year-badge">3° AÑO</span>
-                        <span class="course-code">3ro.html</span>
-                    </div>
-                    <h2>Excel Avanzado y Código</h2>
-                    <p>Planillas de cálculo en profundidad, funciones lógicas y de búsqueda, y programación estructurada con funciones y listas.</p>
-                </div>
-                <span class="card-cta">
-                    <span>Entrar al curso</span>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </span>
-            </a>
-
-            <a href="5to.html" class="course-card accent-secondary">
-                <div>
-                    <div class="course-card-top">
-                        <span class="year-badge">5° AÑO</span>
-                        <span class="course-code">5to.html</span>
-                    </div>
-                    <h2>Diseño y Adobe Photoshop</h2>
-                    <p>Edición de imágenes mapa de bits, capas, selecciones, máscaras, retoque fotográfico y composición gráfica.</p>
-                </div>
-                <span class="card-cta">
-                    <span>Entrar al curso</span>
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </span>
-            </a>
-        </div>
-
-        <div class="section-header">
-            <h2 class="section-label">Documentación General de la Materia</h2>
-            <span class="section-meta">03 / RECURSOS COMPARTIDOS</span>
-        </div>
-        <ul class="doc-list">
-            <li>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
-                    <span class="doc-title-wrap">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="4" width="18" height="18" rx="2"/>
-                            <path d="M16 2v4M8 2v4M3 10h18"/>
-                        </svg>
-                        <span>Cronograma General del Ciclo Lectivo</span>
-                    </span>
-                    <span class="badge b-recurso">CRONOGRAMA</span>
-                </a>
-            </li>
-            <li>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
-                    <span class="doc-title-wrap">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                        </svg>
-                        <span>Pautas de Trabajo, Evaluación y Uso del Laboratorio</span>
-                    </span>
-                    <span class="badge b-apunte">REGLAMENTO</span>
-                </a>
-            </li>
-            <li>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
-                    <span class="doc-title-wrap">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="16 18 22 12 16 6"/>
-                            <polyline points="8 6 2 12 8 18"/>
-                        </svg>
-                        <span>Herramientas y Software Gratuito para Practicar en Casa</span>
-                    </span>
-                    <span class="badge b-recurso">RECURSO</span>
-                </a>
-            </li>
-            <li>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">
-                    <span class="doc-title-wrap">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                        </svg>
-                        <span>Carpeta General de Consultas y Entregas</span>
-                    </span>
-                    <span class="badge b-tp">DRIVE</span>
-                </a>
-            </li>
-        </ul>
+            </div>
+        </section>
     </main>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <span>↑</span>
+        <span>Volver arriba</span>
+    </button>
 
     <footer>
         <div class="footer-inner">
-            <span>Departamento de Informática · Material de estudio y guías prácticas</span>
-            <span class="footer-mono">INF / DOCS · CICLO LECTIVO</span>
+            <span>Instituto Tecnológico San Bonifacio · Departamento de Informática</span>
+            <span class="footer-mono">LOMAS DE ZAMORA</span>
         </div>
     </footer>
 

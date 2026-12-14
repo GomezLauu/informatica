@@ -1,26 +1,124 @@
-// Identidad visual: Dark Mode (#0B1528) por defecto, con opción de modo claro
-(function initTheme() {
-    if (localStorage.getItem('theme') === 'light') {
-        document.body.dataset.theme = 'light';
-    }
-    updateThemeButton();
+// 1. Encabezado que se oculta al bajar y reaparece al subir
+(function initAutoHideNavbar() {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (ticking) return;
+            window.requestAnimationFrame(() => {
+                const currentY = window.scrollY;
+                if (currentY <= 88) {
+                    navbar.classList.remove('is-hidden');
+                } else if (currentY > lastY + 8) {
+                    navbar.classList.add('is-hidden');
+                } else if (currentY < lastY - 8) {
+                    navbar.classList.remove('is-hidden');
+                }
+                lastY = currentY;
+                ticking = false;
+            });
+            ticking = true;
+        },
+        { passive: true }
+    );
 })();
 
-function updateThemeButton() {
-    const label = document.querySelector('.theme-label');
-    if (!label) return;
-    const isLight = document.body.dataset.theme === 'light';
-    label.textContent = isLight ? 'Oscuro' : 'Claro';
-}
+// 2. Menú lateral plegable (escritorio y celular)
+(function initCollapsibleSidebar() {
+    const layout = document.getElementById('course-layout');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const sidebar = document.getElementById('course-sidebar');
+    if (!layout || !toggleBtn || !sidebar) return;
 
-function toggleTheme() {
-    const isLight = document.body.dataset.theme === 'light';
-    document.body.dataset.theme = isLight ? '' : 'light';
-    localStorage.setItem('theme', isLight ? 'dark' : 'light');
-    updateThemeButton();
-}
+    const labelEl = toggleBtn.querySelector('.sidebar-toggle-label');
 
-// Buscador en páginas de curso + atajo '/'
+    function setSidebarState(collapsed) {
+        layout.classList.toggle('is-sidebar-collapsed', collapsed);
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+        if (labelEl) {
+            labelEl.textContent = collapsed ? 'Mostrar índice' : 'Ocultar índice';
+        }
+    }
+
+    // En celular arranca plegado para priorizar la lectura
+    setSidebarState(window.innerWidth <= 860);
+
+    toggleBtn.addEventListener('click', () => {
+        const isCollapsed = layout.classList.contains('is-sidebar-collapsed');
+        setSidebarState(!isCollapsed);
+    });
+
+    sidebar.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link && window.innerWidth <= 860) {
+            setSidebarState(true);
+        }
+    });
+})();
+
+// 3. Acordeones accesibles para unidades y trabajos prácticos / guías
+(function initAccordions() {
+    const accordions = Array.from(document.querySelectorAll('.accordion'));
+    if (accordions.length === 0) return;
+
+    function setAccordionOpen(acc, open) {
+        const trigger = acc.querySelector('.accordion-trigger');
+        acc.classList.toggle('is-open', open);
+        if (trigger) {
+            trigger.setAttribute('aria-expanded', String(open));
+        }
+    }
+
+    accordions.forEach((acc) => {
+        const trigger = acc.querySelector('.accordion-trigger');
+        if (!trigger) return;
+        const initialOpen = acc.classList.contains('is-open');
+        trigger.setAttribute('aria-expanded', String(initialOpen));
+
+        trigger.addEventListener('click', () => {
+            const isOpen = acc.classList.contains('is-open');
+            setAccordionOpen(acc, !isOpen);
+        });
+    });
+
+    const expandAllBtn = document.getElementById('expand-all');
+    const collapseAllBtn = document.getElementById('collapse-all');
+
+    if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', () => {
+            accordions.forEach((acc) => setAccordionOpen(acc, true));
+        });
+    }
+
+    if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', () => {
+            accordions.forEach((acc) => setAccordionOpen(acc, false));
+        });
+    }
+
+    function openTargetAccordion(hash) {
+        if (!hash) return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        const acc = target.closest('.accordion') || (target.classList.contains('accordion') ? target : null);
+        if (acc) setAccordionOpen(acc, true);
+    }
+
+    window.addEventListener('hashchange', () => openTargetAccordion(window.location.hash));
+    if (window.location.hash) openTargetAccordion(window.location.hash);
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link) openTargetAccordion(link.getAttribute('href'));
+    });
+})();
+
+// 4. Buscador en páginas de curso (abre automáticamente los acordeones con coincidencias)
 (function initCourseSearch() {
     const searchInput = document.getElementById('course-search');
     if (!searchInput) return;
@@ -40,28 +138,30 @@ function toggleTheme() {
         let visibleUnits = 0;
 
         units.forEach((unit) => {
-            const unitHeader = unit.querySelector('h2')?.textContent || '';
+            const unitTitle = unit.querySelector('.accordion-title')?.textContent || '';
             const unitDesc = unit.querySelector('.unit-desc')?.textContent || '';
-            const unitMatches = query !== '' && normalize(unitHeader + ' ' + unitDesc).includes(query);
+            const unitMatches = query !== '' && normalize(unitTitle + ' ' + unitDesc).includes(query);
 
-            const items = Array.from(unit.querySelectorAll('.topic-item, .doc-list li'));
-            if (items.length === 0) {
-                const show = query === '' || unitMatches;
-                unit.style.display = show ? '' : 'none';
-                if (show) visibleUnits++;
-                return;
-            }
-
+            const items = Array.from(unit.querySelectorAll('.topic-item'));
             let visibleItems = 0;
+
             items.forEach((item) => {
                 const itemMatches = query === '' || unitMatches || normalize(item.textContent).includes(query);
                 item.style.display = itemMatches ? '' : 'none';
                 if (itemMatches) visibleItems++;
             });
 
-            const showUnit = visibleItems > 0;
+            const showUnit = items.length === 0 ? (query === '' || unitMatches) : visibleItems > 0;
             unit.style.display = showUnit ? '' : 'none';
-            if (showUnit) visibleUnits++;
+
+            if (showUnit) {
+                visibleUnits++;
+                if (query !== '') {
+                    unit.classList.add('is-open');
+                    const trigger = unit.querySelector('.accordion-trigger');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+                }
+            }
         });
 
         if (emptyState) {
@@ -86,7 +186,25 @@ function toggleTheme() {
     });
 })();
 
-// Indicador de sección activa en la barra lateral
+// 5. Botón "Volver arriba" que aparece recién después de scrollear
+(function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    function updateVisibility() {
+        btn.classList.toggle('is-visible', window.scrollY > 320);
+    }
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
+
+    btn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+})();
+
+// 6. Indicador de sección activa en la barra lateral
 (function initSidebarSpy() {
     const links = Array.from(document.querySelectorAll('.sidebar-nav a[href^="#"]'));
     if (links.length === 0 || !('IntersectionObserver' in window)) return;
@@ -99,8 +217,7 @@ function toggleTheme() {
 
     function setActive(id) {
         links.forEach((link) => {
-            const match = link.getAttribute('href') === '#' + id;
-            link.classList.toggle('is-current', match);
+            link.classList.toggle('is-current', link.getAttribute('href') === '#' + id);
         });
     }
 
@@ -111,13 +228,13 @@ function toggleTheme() {
             const visible = entries.find((entry) => entry.isIntersecting);
             if (visible) setActive(visible.target.id);
         },
-        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+        { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
 })();
 
-// Aviso si un enlace todavía tiene el placeholder PEGAR_LINK_DRIVE
+// 7. Aviso si un enlace todavía tiene el placeholder PEGAR_LINK_DRIVE
 document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link) return;

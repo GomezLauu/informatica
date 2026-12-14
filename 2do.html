@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2° Año — Word Avanzado y Lógica | Informática</title>
+    <title>2° Año — Word Avanzado y Lógica | Instituto Tecnológico San Bonifacio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,9 +14,11 @@
     <header class="navbar">
         <div class="navbar-inner">
             <a href="index.html" class="brand">
-                <span class="brand-mark">INF</span>
-                <span>Informática</span>
-                <span class="brand-path">/2do</span>
+                <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo del Instituto Tecnológico San Bonifacio" class="brand-logo">
+                <span class="brand-text">
+                    <span class="brand-inst">Instituto Tecnológico San Bonifacio</span>
+                    <span class="brand-dept">Departamento de Informática</span>
+                </span>
             </a>
             <nav class="nav-links" aria-label="Navegación principal">
                 <a href="index.html" class="nav-link">Inicio</a>
@@ -25,289 +27,366 @@
                 <a href="3ro.html" class="nav-link">3° Año</a>
                 <a href="5to.html" class="nav-link">5° Año</a>
             </nav>
-            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema de color">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-                <span class="theme-label">Claro</span>
-            </button>
         </div>
     </header>
 
-    <div class="layout">
-        <aside class="sidebar">
-            <div class="sidebar-group">
-                <div class="sidebar-title">Contenido del curso</div>
-                <ul class="sidebar-nav">
-                    <li><a href="#propositos">Qué se busca enseñar</a></li>
-                    <li><a href="#recursos">Recursos en Drive</a></li>
-                    <li><a href="#unidad-1">01. Maquetación en Word</a></li>
-                    <li><a href="#unidad-2">02. Documentos Complejos</a></li>
-                    <li><a href="#unidad-3">03. Variables y Lógica</a></li>
-                    <li><a href="#unidad-4">04. Condicionales</a></li>
-                    <li><a href="#unidad-5">05. Ciclos e Iteraciones</a></li>
-                </ul>
-            </div>
-            <div class="sidebar-group">
-                <div class="sidebar-title">Accesos en Drive</div>
-                <ul class="sidebar-nav">
-                    <li><a href="https://drive.google.com/file/d/1s_S0F1JtgfDw4OKpMZGcpRpt0KHv0DCi/view?usp=sharing" target="_blank" rel="noopener"><span>Guía del Curso</span><span>↗</span></a></li>
-                    <li><a href="https://drive.google.com/drive/folders/1GKa012zEZhGRCke4I1kSxk2vwbnsLOt3?usp=drive_link" target="_blank" rel="noopener"><span>Modelos de Ejercitación</span><span>↗</span></a></li>
-                    <li><a href="https://drive.google.com/drive/folders/1zZA34VEBEkVyKkH8yspdnZIO5a3AUKi5?usp=drive_link" target="_blank" rel="noopener"><span>Archivos Base e Imágenes</span><span>↗</span></a></li>
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma</span><span>↗</span></a></li>
-                    <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
-                </ul>
-            </div>
-        </aside>
-
-        <main class="content">
+    <div class="course-shell">
+        <div class="course-topbar">
             <nav class="breadcrumb" aria-label="Ruta de navegación">
                 <a href="index.html">inicio</a>
                 <span class="breadcrumb-sep">/</span>
                 <span>cursos</span>
                 <span class="breadcrumb-sep">/</span>
-                <span>2do</span>
+                <span>2° Año</span>
             </nav>
+            <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true" aria-controls="course-sidebar">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M9 3v18"/>
+                </svg>
+                <span class="sidebar-toggle-label">Ocultar índice</span>
+            </button>
+        </div>
 
-            <header class="course-header">
-                <span class="year-badge">2° AÑO · MÓDULO 02</span>
-                <h1>Word Avanzado y Lógica</h1>
-                <p>Maquetación profesional de documentos extensos y desarrollo del razonamiento algorítmico con variables, decisiones y repeticiones.</p>
-            </header>
-
-            <section id="propositos" class="course-overview">
-                <h2>¿Qué se busca enseñar?</h2>
-                <p>Profundizar en la producción de documentos con estándares académicos y editoriales automatizando índices, secciones y estilos en Word, mientras se construye una base sólida en lógica de programación para resolver problemas mediante estructuras condicionales y ciclos.</p>
-                <div class="content-pills">
-                    <span class="content-pill">Estilos e Índices</span>
-                    <span class="content-pill">Secciones y Encabezados</span>
-                    <span class="content-pill">Diseño Editorial</span>
-                    <span class="content-pill">Variables y Operadores</span>
-                    <span class="content-pill">Condicionales</span>
-                    <span class="content-pill">Ciclos / Bucles</span>
+        <div id="course-layout" class="layout">
+            <aside id="course-sidebar" class="sidebar" aria-label="Índice del curso">
+                <div class="sidebar-group">
+                    <div class="sidebar-title">Contenido del curso</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="#propositos">Qué se busca enseñar</a></li>
+                        <li><a href="#recursos">Material y Guías</a></li>
+                        <li><a href="#unidad-1">01. Maquetación en Word</a></li>
+                        <li><a href="#unidad-2">02. Documentos Complejos</a></li>
+                        <li><a href="#unidad-3">03. Variables y Lógica</a></li>
+                        <li><a href="#unidad-4">04. Condicionales</a></li>
+                        <li><a href="#unidad-5">05. Ciclos e Iteraciones</a></li>
+                    </ul>
                 </div>
-            </section>
+                <div class="sidebar-group">
+                    <div class="sidebar-title">Accesos en Drive</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="https://drive.google.com/file/d/1s_S0F1JtgfDw4OKpMZGcpRpt0KHv0DCi/view?usp=sharing" target="_blank" rel="noopener"><span>Guía del Curso</span><span>↗</span></a></li>
+                        <li><a href="https://drive.google.com/drive/folders/1GKa012zEZhGRCke4I1kSxk2vwbnsLOt3?usp=drive_link" target="_blank" rel="noopener"><span>Modelos de Ejercitación</span><span>↗</span></a></li>
+                        <li><a href="https://drive.google.com/drive/folders/1zZA34VEBEkVyKkH8yspdnZIO5a3AUKi5?usp=drive_link" target="_blank" rel="noopener"><span>Archivos Base e Imágenes</span><span>↗</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma</span><span>↗</span></a></li>
+                        <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
+                    </ul>
+                </div>
+            </aside>
 
-            <div class="schedule-banner">
-                <div class="schedule-banner-main">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="18" rx="2"/>
-                        <path d="M16 2v4M8 2v4M3 10h18"/>
-                    </svg>
-                    <div class="schedule-banner-text">
-                        <strong>Cronograma de 2° Año en Google Drive</strong>
-                        <span>Consultá la planificación semanal, fechas de entrega de trabajos prácticos y evaluaciones.</span>
+            <main class="content">
+                <header class="course-header">
+                    <span class="year-badge">2° AÑO · MÓDULO 02</span>
+                    <h1>Word Avanzado y Lógica</h1>
+                    <p>Maquetación profesional de documentos extensos y desarrollo del razonamiento algorítmico con variables, decisiones y repeticiones.</p>
+                </header>
+
+                <section id="propositos" class="course-overview">
+                    <h2>¿Qué se busca enseñar?</h2>
+                    <p>Profundizar en la producción de documentos con estándares académicos y editoriales automatizando índices, secciones y estilos en Word, mientras se construye una base sólida en lógica de programación para resolver problemas mediante estructuras condicionales y ciclos.</p>
+                    <div class="content-pills">
+                        <span class="content-pill">Estilos e Índices</span>
+                        <span class="content-pill">Secciones y Encabezados</span>
+                        <span class="content-pill">Diseño Editorial</span>
+                        <span class="content-pill">Variables y Operadores</span>
+                        <span class="content-pill">Condicionales</span>
+                        <span class="content-pill">Ciclos / Bucles</span>
+                    </div>
+                </section>
+
+                <div class="schedule-banner">
+                    <div class="schedule-banner-main">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                        <div class="schedule-banner-text">
+                            <strong>Cronograma de 2° Año en Google Drive</strong>
+                            <span>Consultá la planificación semanal, fechas de entrega de trabajos prácticos y evaluaciones.</span>
+                        </div>
+                    </div>
+                    <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-primary">Abrir Cronograma ↗</a>
+                </div>
+
+                <section id="recursos" class="resources-block">
+                    <div class="course-section-head">
+                        <h2>Trabajos Prácticos y Material en Drive</h2>
+                    </div>
+
+                    <div class="accordion is-open">
+                        <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-rec-2do">
+                            <span class="accordion-title-wrap">
+                                <span class="accordion-code">DRIVE</span>
+                                <span class="accordion-title">Guía de trabajo, modelos de ejercitación y archivos base</span>
+                            </span>
+                            <span class="accordion-right">
+                                <span class="accordion-meta">3 recursos</span>
+                                <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div id="panel-rec-2do" class="accordion-panel">
+                            <div class="accordion-panel-inner">
+                                <div class="accordion-body">
+                                    <ul class="resource-list">
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">PDF · GUÍA</span>
+                                                    <span class="resource-title">Guía de Trabajo</span>
+                                                </div>
+                                                <p class="resource-desc">Documento guía con la teoría, explicaciones paso a paso y consignas del curso.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/file/d/1s_S0F1JtgfDw4OKpMZGcpRpt0KHv0DCi/view?usp=sharing" target="_blank" rel="noopener" class="resource-link">Abrir en Drive ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · MODELOS</span>
+                                                    <span class="resource-title">Modelos de Ejercitación</span>
+                                                </div>
+                                                <p class="resource-desc">Carpeta con ejercicios resueltos y modelos de referencia para comparar resultados.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/drive/folders/1GKa012zEZhGRCke4I1kSxk2vwbnsLOt3?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                        <li class="resource-row">
+                                            <div class="resource-info">
+                                                <div class="resource-head">
+                                                    <span class="resource-type">CARPETA · INSUMOS</span>
+                                                    <span class="resource-title">Archivos Base e Imágenes</span>
+                                                </div>
+                                                <p class="resource-desc">Textos sin formato, plantillas e imágenes necesarias para resolver las prácticas.</p>
+                                            </div>
+                                            <a href="https://drive.google.com/drive/folders/1zZA34VEBEkVyKkH8yspdnZIO5a3AUKi5?usp=drive_link" target="_blank" rel="noopener" class="resource-link">Abrir carpeta ↗</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="course-section-head">
+                    <h2>Unidades y Contenidos</h2>
+                    <div class="accordion-controls">
+                        <button type="button" id="expand-all" class="btn-subtle">Expandir todo</button>
+                        <button type="button" id="collapse-all" class="btn-subtle">Contraer todo</button>
                     </div>
                 </div>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">
-                    <span>Abrir Cronograma</span>
-                    <span>↗</span>
-                </a>
-            </div>
 
-            <section id="recursos" class="resources-section">
-                <div class="section-header">
-                    <h2 class="section-label">Material y Recursos del Curso en Drive</h2>
-                    <span class="section-meta">3 ACCESOS PRINCIPALES</span>
+                <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas o unidades (ej: estilos, índices, ciclos)...">
+                    <kbd class="search-kbd">/</kbd>
                 </div>
-                <div class="resource-grid">
-                    <a href="https://drive.google.com/file/d/1s_S0F1JtgfDw4OKpMZGcpRpt0KHv0DCi/view?usp=sharing" target="_blank" rel="noopener" class="resource-card">
-                        <div>
-                            <div class="resource-card-top">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
-                                </svg>
-                                <span class="resource-type">PDF · GUÍA</span>
-                            </div>
-                            <h3>Guía de Trabajo</h3>
-                            <p>Documento guía con la teoría, explicaciones paso a paso y consignas del curso.</p>
-                        </div>
-                        <span class="resource-cta">
-                            <span>Abrir en Drive</span>
-                            <span>↗</span>
+                <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+
+                <section id="unidad-1" class="accordion unit is-open">
+                    <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-u1">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">01</span>
+                            <span class="accordion-title">Maquetación Profesional en Word</span>
                         </span>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1GKa012zEZhGRCke4I1kSxk2vwbnsLOt3?usp=drive_link" target="_blank" rel="noopener" class="resource-card res-secondary">
-                        <div>
-                            <div class="resource-card-top">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M9 11l3 3L22 4"/>
-                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                                </svg>
-                                <span class="resource-type">DRIVE · MODELOS</span>
-                            </div>
-                            <h3>Modelos de Ejercitación</h3>
-                            <p>Carpeta con ejercicios resueltos y modelos de referencia para comparar resultados.</p>
-                        </div>
-                        <span class="resource-cta">
-                            <span>Abrir carpeta</span>
-                            <span>↗</span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
                         </span>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1zZA34VEBEkVyKkH8yspdnZIO5a3AUKi5?usp=drive_link" target="_blank" rel="noopener" class="resource-card">
-                        <div>
-                            <div class="resource-card-top">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                                </svg>
-                                <span class="resource-type">DRIVE · INSUMOS</span>
+                    </button>
+                    <div id="panel-u1" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Automatización de documentos largos mediante estilos jerárquicos, secciones independientes y numeración.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">1.1</span>Estilos de Título y Tabla de Contenidos Automática</div>
+                                            <p class="topic-summary">Creación y modificación de estilos para generar índices automáticos actualizables.</p>
+                                        </div>
+                                        <span class="topic-tag">WORD · ESTRUCTURA</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">1.2</span>Saltos de Sección, Encabezados y Pies de Página</div>
+                                            <p class="topic-summary">Portadas sin numeración, páginas en horizontal dentro de un mismo archivo y encabezados por sección.</p>
+                                        </div>
+                                        <span class="topic-tag">WORD · SECCIONES</span>
+                                    </li>
+                                </ul>
                             </div>
-                            <h3>Archivos Base e Imágenes</h3>
-                            <p>Textos sin formato, plantillas e imágenes necesarias para resolver las prácticas.</p>
                         </div>
-                        <span class="resource-cta">
-                            <span>Abrir carpeta</span>
-                            <span>↗</span>
+                    </div>
+                </section>
+
+                <section id="unidad-2" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u2">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">02</span>
+                            <span class="accordion-title">Documentos Complejos y Diseño Editorial</span>
                         </span>
-                    </a>
-                </div>
-            </section>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u2" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Herramientas avanzadas de diagramación para informes, revistas escolares y trabajos monográficos.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.1</span>Columnas, Letra Capital y Cuadros de Texto</div>
+                                            <p class="topic-summary">Maquetación tipo artículo o folleto controlando el flujo de texto y elementos gráficos.</p>
+                                        </div>
+                                        <span class="topic-tag">WORD · EDITORIAL</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">2.2</span>Tablas Avanzadas, Citas y Exportación</div>
+                                            <p class="topic-summary">Combinación de celdas, repetición de encabezados de tabla, notas al pie y entrega final en PDF.</p>
+                                        </div>
+                                        <span class="topic-tag">WORD · TABLAS</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <div class="section-header">
-                <h2 class="section-label">Desglose de Temas y Unidades</h2>
-                <span class="section-meta">5 UNIDADES · 10 TEMAS</span>
-            </div>
+                <section id="unidad-3" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u3">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">03</span>
+                            <span class="accordion-title">Lógica de Programación y Variables</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u3" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Transición hacia programas que almacenan datos, realizan cálculos e interactúan con el usuario.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">3.1</span>Variables, Tipos de Datos y Entrada / Salida</div>
+                                            <p class="topic-summary">Uso de memoria mediante variables numéricas y de texto; lectura de datos y muestra de resultados.</p>
+                                        </div>
+                                        <span class="topic-tag">LÓGICA · DATOS</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">3.2</span>Operadores Aritméticos, Relacionales y Lógicos</div>
+                                            <p class="topic-summary">Expresiones matemáticas, comparaciones (mayor, menor, igual) y conectores lógicos (Y, O, NO).</p>
+                                        </div>
+                                        <span class="topic-tag">LÓGICA · OPERADORES</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <div class="search-wrap">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"/>
-                    <path d="M21 21l-4.35-4.35"/>
-                </svg>
-                <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas, unidades o actividades (ej: estilos, índices, ciclos)...">
-                <kbd class="search-kbd">/</kbd>
-            </div>
-            <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+                <section id="unidad-4" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u4">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">04</span>
+                            <span class="accordion-title">Estructuras Condicionales</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u4" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Toma de decisiones dentro de un programa según se cumplan o no determinadas condiciones.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">4.1</span>Condicional Simple y Doble (Si / Sino)</div>
+                                            <p class="topic-summary">Bifurcación del flujo de ejecución para validar datos y mostrar respuestas diferentes.</p>
+                                        </div>
+                                        <span class="topic-tag">LÓGICA · SI / SINO</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">4.2</span>Condicionales Anidados y Múltiples Casos</div>
+                                            <p class="topic-summary">Evaluación de múltiples rangos o categorías en problemas cotidianos (notas, descuentos, menús).</p>
+                                        </div>
+                                        <span class="topic-tag">LÓGICA · ANIDADOS</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-            <section id="unidad-1" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">01</span>
-                    <h2>Maquetación Profesional en Word</h2>
-                </div>
-                <p class="unit-desc">Automatización de documentos largos mediante estilos jerárquicos, secciones independientes y numeración.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">1.1</span>Estilos de Título y Tabla de Contenidos Automática</div>
-                            <div class="topic-summary">Creación y modificación de estilos para generar índices automáticos actualizables.</div>
+                <section id="unidad-5" class="accordion unit">
+                    <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-u5">
+                        <span class="accordion-title-wrap">
+                            <span class="accordion-code">05</span>
+                            <span class="accordion-title">Ciclos e Iteraciones</span>
+                        </span>
+                        <span class="accordion-right">
+                            <span class="accordion-meta">2 temas</span>
+                            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="panel-u5" class="accordion-panel">
+                        <div class="accordion-panel-inner">
+                            <div class="accordion-body">
+                                <p class="unit-desc">Automatización de tareas repetitivas mediante estructuras de bucle con contador y condición.</p>
+                                <ul class="topic-list">
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">5.1</span>Ciclos con Cantidad Fija (Para / Repetir)</div>
+                                            <p class="topic-summary">Recorridos controlados por contador, acumuladores y sumatorias simples.</p>
+                                        </div>
+                                        <span class="topic-tag">LÓGICA · PARA</span>
+                                    </li>
+                                    <li class="topic-item">
+                                        <div class="topic-info">
+                                            <div class="topic-title"><span class="topic-code">5.2</span>Ciclos Condicionales (Mientras) e Integración</div>
+                                            <p class="topic-summary">Repetición mientras se cumpla una condición, validación de ingresos e integración con condicionales.</p>
+                                        </div>
+                                        <span class="topic-tag">LÓGICA · MIENTRAS</span>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
-                        <span class="topic-tag">WORD · ESTRUCTURA</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">1.2</span>Saltos de Sección, Encabezados y Pies de Página</div>
-                            <div class="topic-summary">Portadas sin numeración, páginas en horizontal dentro de un mismo archivo y encabezados por sección.</div>
-                        </div>
-                        <span class="topic-tag">WORD · SECCIONES</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-2" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">02</span>
-                    <h2>Documentos Complejos y Diseño Editorial</h2>
-                </div>
-                <p class="unit-desc">Herramientas avanzadas de diagramación para informes, revistas escolares y trabajos monográficos.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.1</span>Columnas, Letra Capital y Cuadros de Texto</div>
-                            <div class="topic-summary">Maquetación tipo artículo o folleto controlando el flujo de texto y elementos gráficos.</div>
-                        </div>
-                        <span class="topic-tag">WORD · EDITORIAL</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">2.2</span>Tablas Avanzadas, Citas y Exportación</div>
-                            <div class="topic-summary">Combinación de celdas, repetición de encabezados de tabla, notas al pie y entrega final en PDF.</div>
-                        </div>
-                        <span class="topic-tag">WORD · TABLAS</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-3" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">03</span>
-                    <h2>Lógica de Programación y Variables</h2>
-                </div>
-                <p class="unit-desc">Transición hacia programas que almacenan datos, realizan cálculos e interactúan con el usuario.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">3.1</span>Variables, Tipos de Datos y Entrada / Salida</div>
-                            <div class="topic-summary">Uso de memoria mediante variables numéricas y de texto; lectura de datos y muestra de resultados.</div>
-                        </div>
-                        <span class="topic-tag">LÓGICA · DATOS</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">3.2</span>Operadores Aritméticos, Relacionales y Lógicos</div>
-                            <div class="topic-summary">Expresiones matemáticas, comparaciones (mayor, menor, igual) y conectores lógicos (Y, O, NO).</div>
-                        </div>
-                        <span class="topic-tag">LÓGICA · OPERADORES</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-4" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">04</span>
-                    <h2>Estructuras Condicionales</h2>
-                </div>
-                <p class="unit-desc">Toma de decisiones dentro de un programa según se cumplan o no determinadas condiciones.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">4.1</span>Condicional Simple y Doble (Si / Sino)</div>
-                            <div class="topic-summary">Bifurcación del flujo de ejecución para validar datos y mostrar respuestas diferentes.</div>
-                        </div>
-                        <span class="topic-tag">LÓGICA · SI / SINO</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">4.2</span>Condicionales Anidados y Múltiples Casos</div>
-                            <div class="topic-summary">Evaluación de múltiples rangos o categorías en problemas cotidianos (notas, descuentos, menús).</div>
-                        </div>
-                        <span class="topic-tag">LÓGICA · ANIDADOS</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section id="unidad-5" class="unit">
-                <div class="unit-header">
-                    <span class="unit-num">05</span>
-                    <h2>Ciclos e Iteraciones</h2>
-                </div>
-                <p class="unit-desc">Automatización de tareas repetitivas mediante estructuras de bucle con contador y condición.</p>
-                <ul class="topic-list">
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">5.1</span>Ciclos con Cantidad Fija (Para / Repetir)</div>
-                            <div class="topic-summary">Recorridos controlados por contador, acumuladores y sumatorias simples.</div>
-                        </div>
-                        <span class="topic-tag">LÓGICA · PARA</span>
-                    </li>
-                    <li class="topic-item">
-                        <div class="topic-info">
-                            <div class="topic-title"><span class="topic-code">5.2</span>Ciclos Condicionales (Mientras) e Integración</div>
-                            <div class="topic-summary">Repetición mientras se cumpla una condición, validación de ingresos e integración con condicionales.</div>
-                        </div>
-                        <span class="topic-tag">LÓGICA · MIENTRAS</span>
-                    </li>
-                </ul>
-            </section>
-        </main>
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <span>↑</span>
+        <span>Volver arriba</span>
+    </button>
 
     <footer>
         <div class="footer-inner">
-            <span>2° Año · Word Avanzado y Lógica — Departamento de Informática</span>
-            <span class="footer-mono">INF / 2DO.HTML</span>
+            <span>2° Año · Word Avanzado y Lógica — Instituto Tecnológico San Bonifacio</span>
+            <span class="footer-mono">INF / 2DO</span>
         </div>
     </footer>
 
