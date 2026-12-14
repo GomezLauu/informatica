@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3° Año — Excel Avanzado y Código | Informática</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand"><span>INF</span> Informática</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="1ro.html" class="nav-link">1° Año</a>
+            <a href="2do.html" class="nav-link">2° Año</a>
+            <a href="3ro.html" class="nav-link active">3° Año</a>
+            <a href="5to.html" class="nav-link">5° Año</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <div class="sidebar-title">En este curso</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#propositos">Qué se busca enseñar</a></li>
+                    <li><a href="#unidad-1">1. Planillas en Profundidad</a></li>
+                    <li><a href="#unidad-2">2. Funciones Lógicas y Búsqueda</a></li>
+                    <li><a href="#unidad-3">3. Funciones en Código</a></li>
+                    <li><a href="#unidad-4">4. Listas y Colecciones</a></li>
+                    <li><a href="#unidad-5">5. Proyecto Integrador</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">Accesos Rápidos</div>
+                <ul class="sidebar-nav">
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📅 Cronograma en Drive ↗</a></li>
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📂 Carpeta de Entregas ↗</a></li>
+                    <li><a href="index.html">← Volver al Inicio</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="course-header">
+                <span class="year-badge">3° AÑO</span>
+                <h1>Excel Avanzado y Código</h1>
+                <p>Análisis y automatización de datos en planillas de cálculo junto con programación estructurada mediante funciones y listas.</p>
+            </header>
+
+            <section id="propositos" class="course-overview">
+                <h2>¿Qué se busca enseñar?</h2>
+                <p>Que los estudiantes dominen Excel como herramienta de modelado y análisis de información —usando referencias, fórmulas condicionales, búsquedas y gráficos— y den el salto hacia la programación estructurada escribiendo código modular con funciones reutilizables y listas.</p>
+                <div class="content-pills">
+                    <span class="content-pill">Referencias Absolutas y Relativas</span>
+                    <span class="content-pill">Formato Condicional</span>
+                    <span class="content-pill">Funciones Lógicas (SI, Y, O)</span>
+                    <span class="content-pill">Búsquedas (BUSCARV / BUSCARX)</span>
+                    <span class="content-pill">Funciones y Parámetros</span>
+                    <span class="content-pill">Listas y Recorridos</span>
+                </div>
+            </section>
+
+            <div class="schedule-banner">
+                <div class="schedule-banner-text">
+                    <strong>📅 Cronograma de 3° Año en Google Drive</strong>
+                    <span>Revisá el calendario de clases, trabajos prácticos de Excel y proyectos de programación.</span>
+                </div>
+                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">Abrir Cronograma ↗</a>
+            </div>
+
+            <input type="search" id="course-search" class="search-box" placeholder="Buscar tema, unidad o actividad (ej: BUSCARV, listas, funciones)...">
+            <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+
+            <section id="unidad-1" class="unit">
+                <h2>Unidad 1: Planillas de Cálculo en Profundidad</h2>
+                <p class="unit-desc">Modelado confiable de tablas, control de errores de ingreso y visualización rápida de datos.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">1.1 Referencias Relativas, Absolutas y Mixtas</div>
+                            <div class="topic-summary">Fijación de celdas con el símbolo $, arrastre de fórmulas y cálculo entre distintas hojas.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">1.2 Formato Condicional y Validación de Datos</div>
+                            <div class="topic-summary">Reglas visuales automáticas, escalas de color y listas desplegables para evitar errores de carga.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-2" class="unit">
+                <h2>Unidad 2: Funciones Lógicas, de Búsqueda y Análisis</h2>
+                <p class="unit-desc">Automatización de criterios, cruce de tablas y construcción de resúmenes gráficos.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.1 Funciones Lógicas (SI, SI anidado, Y, O)</div>
+                            <div class="topic-summary">Evaluación de condiciones múltiples y funciones condicionales estadísticas (CONTAR.SI, SUMAR.SI).</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.2 Funciones de Búsqueda (BUSCARV / BUSCARX)</div>
+                            <div class="topic-summary">Relación entre tablas de catálogo y registros mediante búsqueda exacta y manejo de errores (SI.ERROR).</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.3 Gráficos y Tablas Dinámicas</div>
+                            <div class="topic-summary">Agrupación y resumen de grandes volúmenes de registros con gráficos comparativos claros.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-3" class="unit">
+                <h2>Unidad 3: Programación Estructurada y Funciones</h2>
+                <p class="unit-desc">Descomposición de programas en bloques reutilizables, claros y fáciles de probar.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">3.1 Definición de Funciones y Modularización</div>
+                            <div class="topic-summary">Por qué dividir un programa en subproblemas, sintaxis básica e invocación de funciones.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">3.2 Parámetros, Argumentos y Retorno de Valores</div>
+                            <div class="topic-summary">Paso de datos a una función, alcance de variables locales y devolución de resultados con return.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-4" class="unit">
+                <h2>Unidad 4: Listas y Estructuras de Datos</h2>
+                <p class="unit-desc">Almacenamiento de colecciones de elementos y procesamiento automático mediante ciclos.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">4.1 Creación, Índices y Métodos de Listas</div>
+                            <div class="topic-summary">Acceso por posición, agregar, quitar y modificar elementos dentro de una lista.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">4.2 Recorrido, Filtrado y Búsqueda en Listas</div>
+                            <div class="topic-summary">Iteración con ciclos para calcular promedios, máximos, mínimos y filtrar elementos según criterio.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-5" class="unit">
+                <h2>Unidad 5: Proyecto Integrador de Código</h2>
+                <p class="unit-desc">Aplicación conjunta de funciones, condicionales, ciclos y listas en un problema completo.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">5.1 Trabajo Integrador: Sistema de Gestión en Consola</div>
+                            <div class="topic-summary">Diseño de menú interactivo, carga de datos en listas, consultas y reporte de estadísticas.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        3° Año • Excel Avanzado y Código — Departamento de Informática
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -26,6 +26,10 @@
     --tag-recurso: #14532d; --tag-recurso-text: #bbf7d0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -133,6 +137,55 @@ body {
     margin: 0;
 }
 
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+}
+
+.info-card h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.75rem 0;
+    color: var(--accent);
+}
+
+.info-card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 0 0 0.75rem 0;
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+.guideline-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.guideline-list li {
+    margin-bottom: 0.45rem;
+}
+
+.guideline-list li:last-child {
+    margin-bottom: 0;
+}
+
+.guideline-list strong {
+    color: var(--text);
+}
+
 .section-label {
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -211,6 +264,14 @@ body {
     border-right: 1px solid var(--border);
     padding: 1.5rem 1rem;
     background: var(--sidebar-bg);
+    position: sticky;
+    top: 59px;
+    height: calc(100vh - 59px);
+    overflow-y: auto;
+}
+
+.sidebar-group {
+    margin-bottom: 1.5rem;
 }
 
 .sidebar-title {
@@ -237,6 +298,7 @@ body {
     font-size: 0.9rem;
     border-radius: 5px;
     margin-bottom: 0.2rem;
+    transition: background 0.15s, color 0.15s;
 }
 
 .sidebar-nav li a:hover {
@@ -252,12 +314,109 @@ body {
 
 .course-header {
     border-bottom: 2px solid var(--border);
-    padding-bottom: 1rem;
-    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.course-header .year-badge {
+    display: inline-block;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 0.6rem;
 }
 
 .course-header h1 { margin: 0 0 0.4rem 0; font-size: 1.8rem; }
 .course-header p { margin: 0; color: var(--muted); }
+
+.course-overview {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 80px;
+}
+
+.course-overview h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.08rem;
+    color: var(--text);
+}
+
+.course-overview p {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.93rem;
+    color: var(--muted);
+}
+
+.content-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.content-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.schedule-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.schedule-banner-text strong {
+    display: block;
+    font-size: 0.98rem;
+    color: var(--text);
+}
+
+.schedule-banner-text span {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.btn-drive {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .btn-drive {
+    color: #0b1120;
+}
+
+.btn-drive:hover {
+    opacity: 0.9;
+}
 
 .search-box {
     width: 100%;
@@ -268,6 +427,103 @@ body {
     background: var(--sidebar-bg);
     color: var(--text);
     font-size: 0.95rem;
+}
+
+.search-box:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+
+.empty-search {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+.topic-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.topic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.topic-item:last-child {
+    border-bottom: none;
+}
+
+.topic-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.topic-title {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+}
+
+.topic-summary {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.topic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.35rem 0.7rem;
+    border-radius: 5px;
+    font-family: monospace;
+    transition: filter 0.15s, transform 0.1s;
+    border: 1px solid transparent;
+}
+
+.action-link:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+.action-link.doc {
+    background: var(--tag-apunte);
+    color: var(--tag-apunte-text);
+}
+
+.action-link.act {
+    background: var(--tag-tp);
+    color: var(--tag-tp-text);
+}
+
+.action-link.rec {
+    background: var(--tag-recurso);
+    color: var(--tag-recurso-text);
 }
 
 .unit { margin-bottom: 2.5rem; scroll-margin-top: 80px; }
@@ -343,6 +599,17 @@ footer {
 
 @media (max-width: 768px) {
     .layout { flex-direction: column; }
-    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 1rem; }
+    .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem;
+    }
     .content { padding: 1.5rem 1rem; }
+    .topic-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

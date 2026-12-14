@@ -23,8 +23,27 @@
     <main class="home-container">
         <section class="hero">
             <h1>Departamento de Informática</h1>
-            <p>Portal centralizado de apuntes de clase, guías de trabajos prácticos y recursos digitales para el ciclo lectivo. Seleccioná tu curso para acceder al material correspondiente.</p>
+            <p>Portal centralizado de apuntes de clase, guías de trabajos prácticos, cronogramas y recursos digitales para el ciclo lectivo. Seleccioná tu curso para acceder al material correspondiente.</p>
         </section>
+
+        <div class="section-label">Sobre la Asignatura y Pautas</div>
+        <div class="info-grid">
+            <article class="info-card">
+                <h2>¿De qué trata la materia?</h2>
+                <p>Informática acompaña el recorrido escolar con un enfoque práctico y progresivo: desde el dominio del entorno digital y las herramientas de ofimática hasta el pensamiento computacional, la programación, el análisis de datos y el diseño gráfico.</p>
+                <p>Cada clase combina una breve explicación teórica con trabajo en laboratorio, apoyado por documentación de consulta y actividades guiadas para resolver paso a paso.</p>
+            </article>
+
+            <article class="info-card">
+                <h2>Pautas de Trabajo y Evaluación</h2>
+                <ul class="guideline-list">
+                    <li><strong>Uso del laboratorio:</strong> cuidar las computadoras, mantener el espacio ordenado y trabajar exclusivamente en las tareas asignadas.</li>
+                    <li><strong>Entregas y organización:</strong> guardar los archivos con nombre y apellido según las consignas y respetar las fechas del cronograma.</li>
+                    <li><strong>Evaluación continua:</strong> se valoran la participación en clase, los trabajos prácticos entregados y las instancias evaluativas por unidad.</li>
+                    <li><strong>Autonomía y consulta:</strong> leer primero la documentación del tema antes de comenzar cada actividad práctica.</li>
+                </ul>
+            </article>
+        </div>
 
         <div class="section-label">Cursos y Programas</div>
         <div class="course-grid">
@@ -67,9 +86,10 @@
 
         <div class="section-label">Información General de la Materia</div>
         <ul class="doc-list">
-            <li><a href="PEGAR_LINK_DRIVE" target="_blank">Pautas de Trabajo, Evaluación y Uso del Laboratorio <span class="badge b-apunte">REGLAMENTO</span></a></li>
-            <li><a href="PEGAR_LINK_DRIVE" target="_blank">Herramientas y Software Gratuito para Practicar en Casa <span class="badge b-recurso">RECURSO</span></a></li>
-            <li><a href="PEGAR_LINK_DRIVE" target="_blank">Carpeta General de Consultas / Entregas <span class="badge b-tp">DRIVE</span></a></li>
+            <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">Cronograma General del Ciclo Lectivo <span class="badge b-recurso">CRONOGRAMA</span></a></li>
+            <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">Pautas de Trabajo, Evaluación y Uso del Laboratorio <span class="badge b-apunte">REGLAMENTO</span></a></li>
+            <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">Herramientas y Software Gratuito para Practicar en Casa <span class="badge b-recurso">RECURSO</span></a></li>
+            <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">Carpeta General de Consultas / Entregas <span class="badge b-tp">DRIVE</span></a></li>
         </ul>
     </main>
 
@@ -77,13 +97,6 @@
         Material de estudio y guías prácticas • Departamento de Informática
     </footer>
 
-    <script>
-        if (localStorage.getItem('theme') === 'dark') document.body.dataset.theme = 'dark';
-        function toggleTheme() {
-            const isDark = document.body.dataset.theme === 'dark';
-            document.body.dataset.theme = isDark ? '' : 'dark';
-            localStorage.setItem('theme', isDark ? 'light' : 'dark');
-        }
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>

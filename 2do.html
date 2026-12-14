@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2° Año — Word Avanzado y Lógica | Informática</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand"><span>INF</span> Informática</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="1ro.html" class="nav-link">1° Año</a>
+            <a href="2do.html" class="nav-link active">2° Año</a>
+            <a href="3ro.html" class="nav-link">3° Año</a>
+            <a href="5to.html" class="nav-link">5° Año</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <div class="sidebar-title">En este curso</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#propositos">Qué se busca enseñar</a></li>
+                    <li><a href="#unidad-1">1. Maquetación en Word</a></li>
+                    <li><a href="#unidad-2">2. Documentos Complejos</a></li>
+                    <li><a href="#unidad-3">3. Variables y Lógica</a></li>
+                    <li><a href="#unidad-4">4. Condicionales</a></li>
+                    <li><a href="#unidad-5">5. Ciclos e Iteraciones</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">Accesos Rápidos</div>
+                <ul class="sidebar-nav">
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📅 Cronograma en Drive ↗</a></li>
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📂 Carpeta de Entregas ↗</a></li>
+                    <li><a href="index.html">← Volver al Inicio</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="course-header">
+                <span class="year-badge">2° AÑO</span>
+                <h1>Word Avanzado y Lógica</h1>
+                <p>Maquetación profesional de documentos extensos y desarrollo del razonamiento algorítmico con variables, decisiones y repeticiones.</p>
+            </header>
+
+            <section id="propositos" class="course-overview">
+                <h2>¿Qué se busca enseñar?</h2>
+                <p>Profundizar en la producción de documentos con estándares académicos y editoriales automatizando índices, secciones y estilos en Word, mientras se construye una base sólida en lógica de programación para resolver problemas mediante estructuras condicionales y ciclos.</p>
+                <div class="content-pills">
+                    <span class="content-pill">Estilos e Índices</span>
+                    <span class="content-pill">Secciones y Encabezados</span>
+                    <span class="content-pill">Diseño Editorial</span>
+                    <span class="content-pill">Variables y Operadores</span>
+                    <span class="content-pill">Condicionales</span>
+                    <span class="content-pill">Ciclos / Bucles</span>
+                </div>
+            </section>
+
+            <div class="schedule-banner">
+                <div class="schedule-banner-text">
+                    <strong>📅 Cronograma de 2° Año en Google Drive</strong>
+                    <span>Consultá la planificación semanal, fechas de entrega de trabajos prácticos y evaluaciones.</span>
+                </div>
+                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">Abrir Cronograma ↗</a>
+            </div>
+
+            <input type="search" id="course-search" class="search-box" placeholder="Buscar tema, unidad o actividad (ej: estilos, índices, ciclos)...">
+            <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+
+            <section id="unidad-1" class="unit">
+                <h2>Unidad 1: Maquetación Profesional en Word</h2>
+                <p class="unit-desc">Automatización de documentos largos mediante estilos jerárquicos, secciones independientes y numeración.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">1.1 Estilos de Título y Tabla de Contenidos Automática</div>
+                            <div class="topic-summary">Creación y modificación de estilos para generar índices automáticos actualizables.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">1.2 Saltos de Sección, Encabezados y Pies de Página</div>
+                            <div class="topic-summary">Portadas sin numeración, páginas en horizontal dentro de un mismo archivo y encabezados por sección.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-2" class="unit">
+                <h2>Unidad 2: Documentos Complejos y Diseño Editorial</h2>
+                <p class="unit-desc">Herramientas avanzadas de diagramación para informes, revistas escolares y trabajos monográficos.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.1 Columnas, Letra Capital y Cuadros de Texto</div>
+                            <div class="topic-summary">Maquetación tipo artículo o folleto controlando el flujo de texto y elementos gráficos.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.2 Tablas Avanzadas, Citas y Exportación</div>
+                            <div class="topic-summary">Combinación de celdas, repetición de encabezados de tabla, notas al pie y entrega final en PDF.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-3" class="unit">
+                <h2>Unidad 3: Lógica de Programación y Variables</h2>
+                <p class="unit-desc">Transición hacia programas que almacenan datos, realizan cálculos e interactúan con el usuario.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">3.1 Variables, Tipos de Datos y Entrada / Salida</div>
+                            <div class="topic-summary">Uso de memoria mediante variables numéricas y de texto; lectura de datos y muestra de resultados.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">3.2 Operadores Aritméticos, Relacionales y Lógicos</div>
+                            <div class="topic-summary">Expresiones matemáticas, comparaciones (mayor, menor, igual) y conectores lógicos (Y, O, NO).</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-4" class="unit">
+                <h2>Unidad 4: Estructuras Condicionales</h2>
+                <p class="unit-desc">Toma de decisiones dentro de un programa según se cumplan o no determinadas condiciones.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">4.1 Condicional Simple y Doble (Si / Sino)</div>
+                            <div class="topic-summary">Bifurcación del flujo de ejecución para validar datos y mostrar respuestas diferentes.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">4.2 Condicionales Anidados y Múltiples Casos</div>
+                            <div class="topic-summary">Evaluación de múltiples rangos o categorías en problemas cotidianos (notas, descuentos, menús).</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-5" class="unit">
+                <h2>Unidad 5: Ciclos e Iteraciones</h2>
+                <p class="unit-desc">Automatización de tareas repetitivas mediante estructuras de bucle con contador y condición.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">5.1 Ciclos con Cantidad Fija (Para / Repetir)</div>
+                            <div class="topic-summary">Recorridos controlados por contador, acumuladores y sumatorias simples.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">5.2 Ciclos Condicionales (Mientras) e Integración</div>
+                            <div class="topic-summary">Repetición mientras se cumpla una condición, validación de ingresos e integración con condicionales.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        2° Año • Word Avanzado y Lógica — Departamento de Informática
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

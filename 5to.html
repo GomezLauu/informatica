@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5° Año — Diseño y Adobe Photoshop | Informática</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand"><span>INF</span> Informática</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="1ro.html" class="nav-link">1° Año</a>
+            <a href="2do.html" class="nav-link">2° Año</a>
+            <a href="3ro.html" class="nav-link">3° Año</a>
+            <a href="5to.html" class="nav-link active">5° Año</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <div class="sidebar-title">En este curso</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#propositos">Qué se busca enseñar</a></li>
+                    <li><a href="#unidad-1">1. Imagen Digital y Entorno</a></li>
+                    <li><a href="#unidad-2">2. Capas y Selecciones</a></li>
+                    <li><a href="#unidad-3">3. Máscaras y Recortes</a></li>
+                    <li><a href="#unidad-4">4. Retoque y Color</a></li>
+                    <li><a href="#unidad-5">5. Composición y Proyecto</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">Accesos Rápidos</div>
+                <ul class="sidebar-nav">
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📅 Cronograma en Drive ↗</a></li>
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📂 Carpeta de Entregas ↗</a></li>
+                    <li><a href="index.html">← Volver al Inicio</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="course-header">
+                <span class="year-badge">5° AÑO</span>
+                <h1>Diseño y Adobe Photoshop</h1>
+                <p>Edición profesional de imágenes mapa de bits, flujo de trabajo no destructivo, retoque fotográfico y comunicación visual.</p>
+            </header>
+
+            <section id="propositos" class="course-overview">
+                <h2>¿Qué se busca enseñar?</h2>
+                <p>Que los estudiantes comprendan la naturaleza de la imagen digital y desarrollen criterio estético y técnico en Adobe Photoshop: trabajar de forma ordenada y no destructiva mediante capas y máscaras, realizar selecciones precisas, corregir color e iluminación y producir piezas gráficas listas para web o impresión.</p>
+                <div class="content-pills">
+                    <span class="content-pill">Imagen Mapa de Bits</span>
+                    <span class="content-pill">Capas y Modos de Fusión</span>
+                    <span class="content-pill">Selecciones</span>
+                    <span class="content-pill">Máscaras</span>
+                    <span class="content-pill">Retoque Fotográfico</span>
+                    <span class="content-pill">Composición Gráfica</span>
+                </div>
+            </section>
+
+            <div class="schedule-banner">
+                <div class="schedule-banner-text">
+                    <strong>📅 Cronograma de 5° Año en Google Drive</strong>
+                    <span>Consultá el calendario de clases, prácticas de taller, entregas de piezas y proyecto final.</span>
+                </div>
+                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">Abrir Cronograma ↗</a>
+            </div>
+
+            <input type="search" id="course-search" class="search-box" placeholder="Buscar tema, unidad o actividad (ej: capas, máscaras, retoque)...">
+            <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+
+            <section id="unidad-1" class="unit">
+                <h2>Unidad 1: Fundamentos de Imagen Digital y Entorno</h2>
+                <p class="unit-desc">Comprensión técnica del píxel, resolución, formatos y organización del espacio de trabajo en Photoshop.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">1.1 Mapa de Bits, Resolución (PPP) y Modos de Color</div>
+                            <div class="topic-summary">Diferencia entre imagen raster y vectorial, RGB vs. CMYK y elección de formatos (PSD, JPG, PNG).</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">1.2 Interfaz, Mesa de Trabajo y Transformaciones</div>
+                            <div class="topic-summary">Paneles principales, zoom, guías, reglas y transformación libre respetando proporciones.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-2" class="unit">
+                <h2>Unidad 2: Trabajo con Capas y Selecciones</h2>
+                <p class="unit-desc">Estructura de proyectos por capas y recorte limpio de objetos o personas.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.1 Capas, Grupos, Opacidad y Modos de Fusión</div>
+                            <div class="topic-summary">Orden jerárquico, bloqueo, objetos inteligentes y fusión visual (Multiplicar, Trama, Superponer).</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">2.2 Herramientas de Selección y Perfeccionar Bordes</div>
+                            <div class="topic-summary">Marco, lazo, selección rápida, selección de sujeto y ajuste fino en cabello o bordes complejos.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-3" class="unit">
+                <h2>Unidad 3: Máscaras y Recortes No Destructivos</h2>
+                <p class="unit-desc">Ocultar y revelar sectores sin borrar información original para lograr integraciones naturales.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">3.1 Máscaras de Capa y Transiciones con Degradado</div>
+                            <div class="topic-summary">Pintar en blanco y negro sobre máscaras, bordes suavizados y doble exposición básica.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">3.2 Máscaras de Recorte y Fotomontaje</div>
+                            <div class="topic-summary">Contener imágenes dentro de formas o tipografías e integrar elementos con sombras coherentes.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-4" class="unit">
+                <h2>Unidad 4: Retoque Fotográfico y Corrección de Color</h2>
+                <p class="unit-desc">Mejora de iluminación, contraste, tono y limpieza de imperfecciones manteniendo textura natural.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">4.1 Capas de Ajuste (Niveles, Curvas y Tono/Saturación)</div>
+                            <div class="topic-summary">Corrección no destructiva de exposición, balance de color y creación de atmósferas cromáticas.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">4.2 Restauración con Pincel Corrector y Tampón de Clonar</div>
+                            <div class="topic-summary">Eliminación de objetos no deseados, relleno según contenido y retoque limpio de superficies.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="unidad-5" class="unit">
+                <h2>Unidad 5: Composición Gráfica y Proyecto Final</h2>
+                <p class="unit-desc">Integración de imagen, tipografía y jerarquía visual en piezas comunicacionales reales.</p>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">5.1 Tipografía, Estilos de Capa y Jerarquía Visual</div>
+                            <div class="topic-summary">Combinación de fuentes, legibilidad, sombreados sutiles y armado de afiches o portadas.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                    <li class="topic-item">
+                        <div class="topic-info">
+                            <div class="topic-title">5.2 Proyecto Integrador: Pieza Gráfica y Exportación</div>
+                            <div class="topic-summary">Desarrollo de campaña o póster completo desde el boceto hasta la exportación optimizada.</div>
+                        </div>
+                        <div class="topic-actions">
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        5° Año • Diseño y Adobe Photoshop — Departamento de Informática
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
