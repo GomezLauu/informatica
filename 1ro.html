@@ -4,48 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>1° Año — Fundamentos y Ofimática | Informática</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="brand"><span>INF</span> Informática</a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Inicio</a>
-            <a href="1ro.html" class="nav-link active">1° Año</a>
-            <a href="2do.html" class="nav-link">2° Año</a>
-            <a href="3ro.html" class="nav-link">3° Año</a>
-            <a href="5to.html" class="nav-link">5° Año</a>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">INF</span>
+                <span>Informática</span>
+                <span class="brand-path">/1ro</span>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="1ro.html" class="nav-link active">1° Año</a>
+                <a href="2do.html" class="nav-link">2° Año</a>
+                <a href="3ro.html" class="nav-link">3° Año</a>
+                <a href="5to.html" class="nav-link">5° Año</a>
+            </nav>
+            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema de color">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <span class="theme-label">Claro</span>
+            </button>
         </div>
-        <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
-    </nav>
+    </header>
 
     <div class="layout">
         <aside class="sidebar">
             <div class="sidebar-group">
-                <div class="sidebar-title">En este curso</div>
+                <div class="sidebar-title">Contenido del curso</div>
                 <ul class="sidebar-nav">
                     <li><a href="#propositos">Qué se busca enseñar</a></li>
-                    <li><a href="#unidad-1">1. Introducción y Escritorio</a></li>
-                    <li><a href="#unidad-2">2. Mecanografía</a></li>
-                    <li><a href="#unidad-3">3. Word Básico</a></li>
-                    <li><a href="#unidad-4">4. PowerPoint</a></li>
-                    <li><a href="#unidad-5">5. Inicio en Programación</a></li>
+                    <li><a href="#unidad-1">01. Introducción y Escritorio</a></li>
+                    <li><a href="#unidad-2">02. Mecanografía</a></li>
+                    <li><a href="#unidad-3">03. Word Básico</a></li>
+                    <li><a href="#unidad-4">04. PowerPoint</a></li>
+                    <li><a href="#unidad-5">05. Inicio en Programación</a></li>
                 </ul>
             </div>
             <div class="sidebar-group">
-                <div class="sidebar-title">Accesos Rápidos</div>
+                <div class="sidebar-title">Accesos en Drive</div>
                 <ul class="sidebar-nav">
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📅 Cronograma en Drive ↗</a></li>
-                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener">📂 Carpeta de Entregas ↗</a></li>
-                    <li><a href="index.html">← Volver al Inicio</a></li>
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Cronograma en Drive</span><span>↗</span></a></li>
+                    <li><a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener"><span>Carpeta de Entregas</span><span>↗</span></a></li>
+                    <li><a href="index.html"><span>← Volver al Inicio</span></a></li>
                 </ul>
             </div>
         </aside>
 
         <main class="content">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="index.html">inicio</a>
+                <span class="breadcrumb-sep">/</span>
+                <span>cursos</span>
+                <span class="breadcrumb-sep">/</span>
+                <span>1ro</span>
+            </nav>
+
             <header class="course-header">
-                <span class="year-badge">1° AÑO</span>
+                <span class="year-badge">1° AÑO · MÓDULO 01</span>
                 <h1>Fundamentos y Ofimática</h1>
                 <p>Primer acercamiento al uso consciente de la computadora, organización digital, creación de documentos y bases del pensamiento lógico.</p>
             </header>
@@ -64,156 +87,187 @@
             </section>
 
             <div class="schedule-banner">
-                <div class="schedule-banner-text">
-                    <strong>📅 Cronograma de 1° Año en Google Drive</strong>
-                    <span>Consultá las fechas de clases, temas semanales, entregas de actividades y evaluaciones.</span>
+                <div class="schedule-banner-main">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                    <div class="schedule-banner-text">
+                        <strong>Cronograma de 1° Año en Google Drive</strong>
+                        <span>Consultá las fechas de clases, temas semanales, entregas de actividades y evaluaciones.</span>
+                    </div>
                 </div>
-                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">Abrir Cronograma ↗</a>
+                <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="btn-drive">
+                    <span>Abrir Cronograma</span>
+                    <span>↗</span>
+                </a>
             </div>
 
-            <input type="search" id="course-search" class="search-box" placeholder="Buscar tema, unidad o actividad (ej: Word, carpetas, bloques)...">
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas, unidades o actividades (ej: Word, carpetas, bloques)...">
+                <kbd class="search-kbd">/</kbd>
+            </div>
             <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
 
             <section id="unidad-1" class="unit">
-                <h2>Unidad 1: Introducción a la Informática y Escritorio</h2>
+                <div class="unit-header">
+                    <span class="unit-num">01</span>
+                    <h2>Introducción a la Informática y Escritorio</h2>
+                </div>
                 <p class="unit-desc">Conceptos iniciales sobre el funcionamiento de la computadora y el manejo ordenado del entorno de trabajo.</p>
                 <ul class="topic-list">
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">1.1 Hardware, Software y Periféricos</div>
+                            <div class="topic-title"><span class="topic-code">1.1</span>Hardware, Software y Periféricos</div>
                             <div class="topic-summary">Componentes físicos principales, dispositivos de entrada/salida y diferencia con los programas.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">1.2 Manejo del Escritorio y Ventanas</div>
+                            <div class="topic-title"><span class="topic-code">1.2</span>Manejo del Escritorio y Ventanas</div>
                             <div class="topic-summary">Uso del sistema operativo, barra de tareas, menú inicio y organización de ventanas.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">1.3 Gestión de Archivos y Carpetas</div>
+                            <div class="topic-title"><span class="topic-code">1.3</span>Gestión de Archivos y Carpetas</div>
                             <div class="topic-summary">Crear, renombrar, mover, copiar y organizar carpetas con criterios claros y extensiones básicas.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                 </ul>
             </section>
 
             <section id="unidad-2" class="unit">
-                <h2>Unidad 2: Mecanografía y Manejo del Teclado</h2>
+                <div class="unit-header">
+                    <span class="unit-num">02</span>
+                    <h2>Mecanografía y Manejo del Teclado</h2>
+                </div>
                 <p class="unit-desc">Técnicas para escribir con mayor precisión, buena postura y agilidad utilizando todos los dedos.</p>
                 <ul class="topic-list">
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">2.1 Postura, Fila Guía y Posición de Dedos</div>
+                            <div class="topic-title"><span class="topic-code">2.1</span>Postura, Fila Guía y Posición de Dedos</div>
                             <div class="topic-summary">Ubicación correcta sobre el teclado (ASDF / JKLÑ) y reconocimiento de teclas especiales.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">2.2 Práctica de Velocidad, Tildes y Atajos</div>
+                            <div class="topic-title"><span class="topic-code">2.2</span>Práctica de Velocidad, Tildes y Atajos</div>
                             <div class="topic-summary">Ejercitación progresiva de escritura sin mirar el teclado y atajos esenciales (Ctrl+C, Ctrl+V, Ctrl+Z).</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                 </ul>
             </section>
 
             <section id="unidad-3" class="unit">
-                <h2>Unidad 3: Procesador de Textos — Word Básico</h2>
+                <div class="unit-header">
+                    <span class="unit-num">03</span>
+                    <h2>Procesador de Textos — Word Básico</h2>
+                </div>
                 <p class="unit-desc">Creación y edición de textos escolares prolijos con formato adecuado para entregas.</p>
                 <ul class="topic-list">
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">3.1 Formato de Fuente y Párrafos</div>
+                            <div class="topic-title"><span class="topic-code">3.1</span>Formato de Fuente y Párrafos</div>
                             <div class="topic-summary">Tipografías, tamaños, alineación, interlineado, sangrías, viñetas y listas numeradas.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">3.2 Imágenes, Tablas y Diseño de Página</div>
+                            <div class="topic-title"><span class="topic-code">3.2</span>Imágenes, Tablas y Diseño de Página</div>
                             <div class="topic-summary">Inserción y ajuste de imágenes, tablas simples, márgenes, orientación y guardado en PDF.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                 </ul>
             </section>
 
             <section id="unidad-4" class="unit">
-                <h2>Unidad 4: Presentaciones — PowerPoint</h2>
+                <div class="unit-header">
+                    <span class="unit-num">04</span>
+                    <h2>Presentaciones — PowerPoint</h2>
+                </div>
                 <p class="unit-desc">Diseño de diapositivas claras y atractivas para comunicar ideas y acompañar exposiciones orales.</p>
                 <ul class="topic-list">
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">4.1 Estructura de Diapositivas y Diseño Visual</div>
+                            <div class="topic-title"><span class="topic-code">4.1</span>Estructura de Diapositivas y Diseño Visual</div>
                             <div class="topic-summary">Selección de plantillas, jerarquía de texto, contraste y combinación equilibrada con imágenes.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">4.2 Transiciones, Animaciones y Exposición</div>
+                            <div class="topic-title"><span class="topic-code">4.2</span>Transiciones, Animaciones y Exposición</div>
                             <div class="topic-summary">Uso moderado de efectos de movimiento y criterios para presentar frente al curso.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                 </ul>
             </section>
 
             <section id="unidad-5" class="unit">
-                <h2>Unidad 5: Inicio en Programación</h2>
+                <div class="unit-header">
+                    <span class="unit-num">05</span>
+                    <h2>Inicio en Programación</h2>
+                </div>
                 <p class="unit-desc">Introducción al pensamiento computacional: dividir problemas en pasos ordenados e instrucciones precisas.</p>
                 <ul class="topic-list">
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">5.1 Algoritmos y Secuencias de Instrucciones</div>
+                            <div class="topic-title"><span class="topic-code">5.1</span>Algoritmos y Secuencias de Instrucciones</div>
                             <div class="topic-summary">Qué es un algoritmo, orden lógico de pasos y detección de errores simples.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                     <li class="topic-item">
                         <div class="topic-info">
-                            <div class="topic-title">5.2 Primeros Programas con Bloques y Repeticiones</div>
+                            <div class="topic-title"><span class="topic-code">5.2</span>Primeros Programas con Bloques y Repeticiones</div>
                             <div class="topic-summary">Resolución de desafíos interactivos usando eventos, movimientos y repeticiones simples.</div>
                         </div>
                         <div class="topic-actions">
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación</a>
-                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link doc">Documentación ↗</a>
+                            <a href="PEGAR_LINK_DRIVE" target="_blank" rel="noopener" class="action-link act">Actividad ↗</a>
                         </div>
                     </li>
                 </ul>
@@ -222,7 +276,10 @@
     </div>
 
     <footer>
-        1° Año • Fundamentos y Ofimática — Departamento de Informática
+        <div class="footer-inner">
+            <span>1° Año · Fundamentos y Ofimática — Departamento de Informática</span>
+            <span class="footer-mono">INF / 1RO.HTML</span>
+        </div>
     </footer>
 
     <script src="app.js"></script>
