@@ -1,23 +1,37 @@
-// 1. Encabezado que se oculta al bajar y reaparece al subir
+// 1. Altura dinámica del encabezado fijo + ocultar al bajar y mostrar al subir
 (function initAutoHideNavbar() {
     const navbar = document.querySelector('.navbar');
     if (!navbar) return;
 
-    let lastY = window.scrollY;
+    function syncNavHeight() {
+        document.documentElement.style.setProperty('--nav-height', navbar.offsetHeight + 'px');
+    }
+
+    syncNavHeight();
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+
+    let lastY = Math.max(0, window.scrollY);
     let ticking = false;
+
+    function setHidden(hidden) {
+        navbar.classList.toggle('is-hidden', hidden);
+        document.body.classList.toggle('nav-is-hidden', hidden);
+    }
+
+    navbar.addEventListener('focusin', () => setHidden(false));
 
     window.addEventListener(
         'scroll',
         () => {
             if (ticking) return;
             window.requestAnimationFrame(() => {
-                const currentY = window.scrollY;
-                if (currentY <= 88) {
-                    navbar.classList.remove('is-hidden');
-                } else if (currentY > lastY + 8) {
-                    navbar.classList.add('is-hidden');
-                } else if (currentY < lastY - 8) {
-                    navbar.classList.remove('is-hidden');
+                const currentY = Math.max(0, window.scrollY);
+                if (currentY <= 72) {
+                    setHidden(false);
+                } else if (currentY > lastY + 5) {
+                    setHidden(true);
+                } else if (currentY < lastY - 5) {
+                    setHidden(false);
                 }
                 lastY = currentY;
                 ticking = false;
@@ -45,7 +59,6 @@
         }
     }
 
-    // En celular arranca plegado para priorizar la lectura
     setSidebarState(window.innerWidth <= 860);
 
     toggleBtn.addEventListener('click', () => {
@@ -192,7 +205,7 @@
     if (!btn) return;
 
     function updateVisibility() {
-        btn.classList.toggle('is-visible', window.scrollY > 320);
+        btn.classList.toggle('is-visible', window.scrollY > 140);
     }
 
     window.addEventListener('scroll', updateVisibility, { passive: true });
