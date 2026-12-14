@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informática | Cátedra Secundaria</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --accent: #2563eb;
+            --card-bg: #f9fafb;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --border: #1e293b;
+            --accent: #60a5fa;
+            --card-bg: #1e293b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        h1 { margin: 0; font-size: 1.6rem; }
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+        button {
+            background: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        input[type="search"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text);
+            font-size: 1rem;
+        }
+        section {
+            margin-bottom: 2.5rem;
+        }
+        h2 {
+            font-size: 1.25rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            margin-bottom: 0.6rem;
+            border-radius: 6px;
+            transition: transform 0.1s;
+        }
+        li:hover {
+            border-color: var(--accent);
+        }
+        a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: var(--border);
+            color: var(--muted);
+            font-family: monospace;
+        }
+        footer {
+            margin-top: 4rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Informática — Ciclo Lectivo 2026</h1>
+            <div class="subtitle">Material de estudio, guías de trabajos prácticos y recursos</div>
+        </div>
+        <button onclick="toggleTheme()">🌓 Tema</button>
+    </header>
+
+    <input type="search" id="buscador" placeholder="🔍 Filtrar por tema, unidad o trabajo práctico..." onkeyup="filtrar()">
+
+    <main id="contenido">
+        <section>
+            <h2>📌 Información General</h2>
+            <ul>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Programa de la Materia y Pautas de Evaluación <span class="tag">PDF</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Cronograma Anual de Entregas <span class="tag">SHEET</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Carpeta Compartida de la Cursada <span class="tag">DRIVE</span></a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🐍 Unidad 1: Introducción a Python</h2>
+            <ul>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 01: Variables, Tipos de Datos y Entrada/Salida <span class="tag">APUNTE</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 02: Estructuras Condicionales (if / elif / else) <span class="tag">APUNTE</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Guía TP 1: Ejercicios de Lógica Básica <span class="tag">TP</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Instructivo: Cómo instalar Python y VS Code <span class="tag">GUÍA</span></a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔄 Unidad 2: Ciclos y Listas</h2>
+            <ul>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 03: Bucles While y For <span class="tag">APUNTE</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 04: Manejo de Listas y Métodos principales <span class="tag">APUNTE</span></a></li>
+                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">TP Integrador: Simulador de Logística / Carrito <span class="tag">EVALUABLE</span></a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        Departamento de Informática • Material exclusivo para alumnos
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.dataset.theme = body.dataset.theme === "dark" ? "" : "dark";
+        }
+
+        function filtrar() {
+            const texto = document.getElementById("buscador").value.toLowerCase();
+            const items = document.querySelectorAll("li");
+            items.forEach(li => {
+                li.style.display = li.textContent.toLowerCase().includes(texto) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>
