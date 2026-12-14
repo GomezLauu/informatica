@@ -3,172 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informática | Cátedra Secundaria</title>
+    <title>Informática | Portal de Cátedra</title>
     <style>
         :root {
             --bg: #ffffff;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --border: #e5e7eb;
-            --accent: #2563eb;
-            --card-bg: #f9fafb;
+            --sidebar-bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --accent: #0284c7;
+            --accent-soft: #e0f2fe;
+            --card-bg: #ffffff;
+            --tag-apunte: #dbeafe; --tag-apunte-text: #1e40af;
+            --tag-tp: #fef3c7; --tag-tp-text: #92400e;
+            --tag-recurso: #dcfce7; --tag-recurso-text: #166534;
         }
         [data-theme="dark"] {
-            --bg: #0f172a;
-            --text: #f3f4f6;
-            --muted: #9ca3af;
+            --bg: #0b1120;
+            --sidebar-bg: #0f172a;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
             --border: #1e293b;
-            --accent: #60a5fa;
-            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-soft: #0c4a6e;
+            --card-bg: #0f172a;
+            --tag-apunte: #1e3a8a; --tag-apunte-text: #bfdbfe;
+            --tag-tp: #78350f; --tag-tp-text: #fde68a;
+            --tag-recurso: #14532d; --tag-recurso-text: #bbf7d0;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
+            margin: 0;
             line-height: 1.6;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            transition: background 0.2s, color 0.2s;
         }
-        header {
+        /* Barra superior estilo PdeP */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--sidebar-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 1rem;
-            margin-bottom: 2rem;
+            gap: 1rem;
         }
-        h1 { margin: 0; font-size: 1.6rem; }
-        .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
-        button {
-            background: var(--card-bg);
+        .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
             color: var(--text);
+        }
+        .brand span {
+            background: var(--accent);
+            color: #fff;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .course-tabs {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted);
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.15s;
+        }
+        .tab-btn:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+        .tab-btn.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .theme-btn {
+            background: var(--card-bg);
             border: 1px solid var(--border);
-            padding: 0.5rem 0.9rem;
+            color: var(--text);
+            padding: 0.4rem 0.75rem;
             border-radius: 6px;
             cursor: pointer;
             font-size: 0.85rem;
         }
-        input[type="search"] {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            margin-bottom: 2rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: var(--card-bg);
-            color: var(--text);
-            font-size: 1rem;
+
+        /* Layout principal tipo Wiki/Documentación */
+        .layout {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: calc(100vh - 60px);
         }
-        section {
-            margin-bottom: 2.5rem;
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            background: var(--sidebar-bg);
         }
-        h2 {
-            font-size: 1.25rem;
-            border-left: 4px solid var(--accent);
-            padding-left: 0.75rem;
-            margin-bottom: 1rem;
+        .sidebar-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
         }
-        ul {
+        .sidebar-nav {
             list-style: none;
             padding: 0;
+            margin: 0;
         }
-        li {
-            background: var(--card-bg);
+        .sidebar-nav li a {
+            display: block;
+            padding: 0.45rem 0.6rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            margin-bottom: 0.2rem;
+        }
+        .sidebar-nav li a:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+        .content {
+            flex: 1;
+            padding: 2rem 2.5rem;
+            max-width: 880px;
+        }
+        .course-section { display: none; }
+        .course-section.active { display: block; }
+
+        .course-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .course-header h1 { margin: 0 0 0.4rem 0; font-size: 1.8rem; }
+        .course-header p { margin: 0; color: var(--muted); }
+
+        .search-box {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            margin-bottom: 2rem;
             border: 1px solid var(--border);
-            margin-bottom: 0.6rem;
             border-radius: 6px;
-            transition: transform 0.1s;
+            background: var(--sidebar-bg);
+            color: var(--text);
+            font-size: 0.95rem;
         }
-        li:hover {
-            border-color: var(--accent);
+
+        .unit { margin-bottom: 2.5rem; scroll-margin-top: 80px; }
+        .unit h2 {
+            font-size: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
         }
-        a {
+        .unit-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .doc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .doc-list li {
+            border-bottom: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+        .doc-list li:last-child { border-bottom: none; }
+        .doc-list a {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.85rem 1rem;
+            padding: 0.8rem 1.1rem;
             text-decoration: none;
             color: var(--text);
             font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.15s;
         }
-        .tag {
-            font-size: 0.75rem;
-            padding: 0.2rem 0.6rem;
+        .doc-list a:hover {
+            background: var(--sidebar-bg);
+            color: var(--accent);
+        }
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
             border-radius: 4px;
-            background: var(--border);
-            color: var(--muted);
             font-family: monospace;
+            flex-shrink: 0;
+            margin-left: 1rem;
         }
-        footer {
-            margin-top: 4rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.85rem;
+        .b-apunte { background: var(--tag-apunte); color: var(--tag-apunte-text); }
+        .b-tp { background: var(--tag-tp); color: var(--tag-tp-text); }
+        .b-recurso { background: var(--tag-recurso); color: var(--tag-recurso-text); }
+
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 1rem; }
+            .content { padding: 1.5rem 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div>
-            <h1>Informática — Ciclo Lectivo 2026</h1>
-            <div class="subtitle">Material de estudio, guías de trabajos prácticos y recursos</div>
+    <nav class="navbar">
+        <div class="brand"><span>INF</span> Informática — Material de Cátedra</div>
+        <div class="course-tabs">
+            <button class="tab-btn active" onclick="selectCourse('1ro', this)">1° Año</button>
+            <button class="tab-btn" onclick="selectCourse('2do', this)">2° Año</button>
+            <button class="tab-btn" onclick="selectCourse('3ro', this)">3° Año</button>
+            <button class="tab-btn" onclick="selectCourse('5to', this)">5° Año</button>
         </div>
-        <button onclick="toggleTheme()">🌓 Tema</button>
-    </header>
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
+    </nav>
 
-    <input type="search" id="buscador" placeholder="🔍 Filtrar por tema, unidad o trabajo práctico..." onkeyup="filtrar()">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-title">Índice de Unidades</div>
+            <ul class="sidebar-nav" id="sidebar-links"></ul>
+        </aside>
 
-    <main id="contenido">
-        <section>
-            <h2>📌 Información General</h2>
-            <ul>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Programa de la Materia y Pautas de Evaluación <span class="tag">PDF</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Cronograma Anual de Entregas <span class="tag">SHEET</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Carpeta Compartida de la Cursada <span class="tag">DRIVE</span></a></li>
-            </ul>
-        </section>
+        <main class="content">
+            <input type="search" class="search-box" id="buscador" placeholder="🔍 Filtrar apuntes, guías o trabajos prácticos..." onkeyup="filtrar()">
 
-        <section>
-            <h2>🐍 Unidad 1: Introducción a Python</h2>
-            <ul>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 01: Variables, Tipos de Datos y Entrada/Salida <span class="tag">APUNTE</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 02: Estructuras Condicionales (if / elif / else) <span class="tag">APUNTE</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Guía TP 1: Ejercicios de Lógica Básica <span class="tag">TP</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Instructivo: Cómo instalar Python y VS Code <span class="tag">GUÍA</span></a></li>
-            </ul>
-        </section>
+            <!-- ==================== 1ER AÑO ==================== -->
+            <div id="curso-1ro" class="course-section active">
+                <div class="course-header">
+                    <h1>1° Año — Fundamentos y Ofimática Inicial</h1>
+                    <p>Introducción al entorno digital, manejo del sistema operativo, herramientas básicas y primeros pasos en código.</p>
+                </div>
 
-        <section>
-            <h2>🔄 Unidad 2: Ciclos y Listas</h2>
-            <ul>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 03: Bucles While y For <span class="tag">APUNTE</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">Apunte 04: Manejo de Listas y Métodos principales <span class="tag">APUNTE</span></a></li>
-                <li><a href="PEGAR_LINK_DRIVE_AQUI" target="_blank">TP Integrador: Simulador de Logística / Carrito <span class="tag">EVALUABLE</span></a></li>
-            </ul>
-        </section>
-    </main>
+                <div class="unit" id="u1-intro">
+                    <h2>01. Introducción a la Informática y Escritorio</h2>
+                    <p class="unit-desc">Hardware, software, sistema operativo y organización del entorno de trabajo.</p>
+                    <ul class="doc-list">
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank">Apunte 01: ¿Qué es la Informática? Hardware y Software <span class="badge b-apunte">APUNTE</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank">Apunte 02: Manejo del Escritorio, Ventanas y Atajos <span class="badge b-apunte">APUNTE</span></a></li>
+                        <li><a href="PEGAR_LINK_DRIVE" target="_blank">Guía TP 1: Reconocimiento del Entorno y Configuración <span class="badge b-tp">GUÍA TP</span></a></li>
+                    </ul>
+                </div>
 
-    <footer>
-        Departamento de Informática • Material exclusivo para alumnos
-    </footer>
-
-    <script>
-        function toggleTheme() {
-            const body = document.body;
-            body.dataset.theme = body.dataset.theme === "dark" ? "" : "dark";
-        }
-
-        function filtrar() {
-            const texto = document.getElementById("buscador").value.toLowerCase();
-            const items = document.querySelectorAll("li");
-            items.forEach(li => {
-                li.style.display = li.textContent.toLowerCase().includes(texto) ? "" : "none";
-            });
-        }
-    </script>
-</body>
-</html>
+                <div class="unit" id="u1-archivos">
+                    <h2>02. Dominio de Archivos y Mecanografía</h2>
+                    <p class="unit-desc">Gestión de carpetas, extensiones, almacenamiento en la nube y técnica de escritura en teclado.</p>
+                    <ul class="doc-list">
