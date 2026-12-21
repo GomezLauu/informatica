@@ -1166,12 +1166,13 @@ footer {
     background: var(--color-gris-claro);
     border-top: 2px solid var(--color-azul);
     color: var(--color-texto-suave);
+    padding-bottom: 4.25rem;
 }
 
 .footer-inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 1.35rem 1.75rem;
+    padding: 1.35rem 1.75rem 0.5rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -1274,7 +1275,7 @@ footer {
     }
 
     .footer-inner {
-        padding: 1.2rem 1.15rem;
+        padding: 1.2rem 1.15rem 0.5rem;
     }
 }
 

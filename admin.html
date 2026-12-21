@@ -279,7 +279,7 @@
     <main class="admin-wrap">
         <section id="login-screen" class="login-card" hidden>
             <h2>Acceso docente</h2>
-            <p>Ingresá tu clave para editar los textos, unidades y links del portal y guardar directo en <code>datos.json</code>.</p>
+            <p id="login-desc">Ingresá tu clave para editar los textos, unidades y links del portal y guardar directo en <code>datos.json</code>.</p>
             <form id="login-form">
                 <div class="field" style="margin-bottom:0.85rem;">
                     <label for="login-password">Clave docente</label>
@@ -288,9 +288,14 @@
                 <button type="submit" class="btn-admin is-primary" style="width:100%; justify-content:center;">Entrar al editor</button>
             </form>
             <div id="login-error" class="login-error" hidden></div>
+            <div id="static-mode-box" hidden style="margin-top:0.5rem;">
+                <p style="margin-bottom:0.85rem;">El acceso con clave y guardado directo solo está activo cuando corrés el portal con <code>python servidor_aula.py</code> (o el futuro <code>.exe</code>).</p>
+                <button type="button" id="btn-open-static" class="btn-admin" style="width:100%; justify-content:center;">Abrir en modo descarga (datos.json)</button>
+                <a href="index.html" class="btn-admin" style="width:100%; justify-content:center; margin-top:0.5rem;">← Volver al portal</a>
+            </div>
         </section>
 
-        <div id="editor-shell">
+        <div id="editor-shell" hidden>
         <div class="admin-toolbar">
             <div class="admin-toolbar-left">
                 <h1>Panel para editar el contenido (sin tocar código)</h1>
@@ -321,9 +326,12 @@
         let isLocalServer = false;
 
         const loginScreen = document.getElementById('login-screen');
+        const loginDesc = document.getElementById('login-desc');
         const loginForm = document.getElementById('login-form');
         const loginPassword = document.getElementById('login-password');
         const loginError = document.getElementById('login-error');
+        const staticModeBox = document.getElementById('static-mode-box');
+        const btnOpenStatic = document.getElementById('btn-open-static');
         const editorShell = document.getElementById('editor-shell');
         const btnLogout = document.getElementById('btn-logout');
         const btnSaveServer = document.getElementById('btn-save-server');
@@ -817,6 +825,9 @@
 
         function showLogin(msg = '') {
             loginScreen.hidden = false;
+            loginForm.hidden = false;
+            loginDesc.hidden = false;
+            staticModeBox.hidden = true;
             editorShell.hidden = true;
             if (msg) {
                 loginError.textContent = msg;
@@ -827,10 +838,36 @@
             loginPassword.focus();
         }
 
+        function showStaticGate() {
+            loginScreen.hidden = false;
+            loginForm.hidden = true;
+            loginDesc.hidden = true;
+            loginError.hidden = true;
+            staticModeBox.hidden = false;
+            editorShell.hidden = true;
+        }
+
         function showEditor() {
             loginScreen.hidden = true;
             editorShell.hidden = false;
         }
+
+        btnOpenStatic.addEventListener('click', async () => {
+            btnSaveServer.hidden = true;
+            showEditor();
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                try {
+                    await loadDataFromServer();
+                    setStatus('datos.json cargado (modo descarga).', 'is-ok');
+                    showNotice('Estás en modo estático: no se puede guardar directo en el servidor. Cuando termines, tocá "Descargar datos.json" y reemplazá el archivo.');
+                    return;
+                } catch {
+                    // Cae al aviso manual
+                }
+            }
+            showNotice('Para empezar a editar, tocá "Abrir datos.json" arriba y elegí el archivo datos.json de la carpeta del proyecto.');
+            setStatus('Esperando que abras datos.json...');
+        });
 
         async function loadDataFromServer() {
             const res = await fetch('datos.json', { cache: 'no-store' });
@@ -908,23 +945,12 @@
                     // No está corriendo servidor_aula.py (por ejemplo GitHub Pages o python -m http.server)
                 }
 
-                // Modo estático por HTTP (GitHub Pages o http.server)
-                try {
-                    btnSaveServer.hidden = true;
-                    showEditor();
-                    await loadDataFromServer();
-                    setStatus('datos.json cargado (modo descarga).', 'is-ok');
-                    showNotice('Estás en modo estático (ej. GitHub Pages): para actualizar el portal, editá lo que necesites y tocá "Descargar datos.json". El guardado directo con clave funciona en servidor_aula.py.');
-                    return;
-                } catch {
-                    // Cae al aviso manual
-                }
+                // No está corriendo servidor_aula.py (GitHub Pages, http.server o file://)
+                showStaticGate();
+                return;
             }
 
-            btnSaveServer.hidden = true;
-            showEditor();
-            showNotice('Para empezar a editar, tocá "Abrir datos.json" arriba y elegí el archivo datos.json de la carpeta del proyecto.');
-            setStatus('Esperando que abras datos.json...');
+            showStaticGate();
         })();
     </script>
 </body>
