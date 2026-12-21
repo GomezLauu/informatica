@@ -1,0 +1,789 @@
+{
+  "site": {
+    "institution": "Instituto Tecnológico San Bonifacio",
+    "institutionShort": "ITSB",
+    "department": "Departamento de Informática",
+    "departmentShort": "Informática",
+    "heroTitle": "Departamento de Informática",
+    "heroIntro": "Acá vas a encontrar los apuntes de clase, las guías con ejercicios, el cronograma del año y los links a los archivos de Drive. Elegí tu curso para ver el material.",
+    "aboutTitle": "¿De qué trata la materia?",
+    "aboutParagraphs": [
+      "En Informática vamos aprendiendo paso a paso cómo usar la computadora de forma práctica: desde organizar carpetas y usar programas como Word, PowerPoint y Excel, hasta programar y editar imágenes.",
+      "En cada clase vemos una explicación corta y después practicamos en el laboratorio, con guías para seguir paso a paso."
+    ],
+    "rulesTitle": "Pautas de Trabajo y Evaluación",
+    "rules": [
+      {
+        "label": "Uso del laboratorio:",
+        "text": "cuidar las computadoras, dejar el lugar ordenado y trabajar en las actividades de la clase."
+      },
+      {
+        "label": "Entregas y orden:",
+        "text": "guardar los archivos con tu nombre y apellido y respetar las fechas del cronograma."
+      },
+      {
+        "label": "Cómo se evalúa:",
+        "text": "se tiene en cuenta la participación en clase, los trabajos entregados y las evaluaciones de cada unidad."
+      },
+      {
+        "label": "Leer antes de empezar:",
+        "text": "revisar primero la guía del tema antes de arrancar con cada ejercicio."
+      }
+    ],
+    "scheduleUrl": "https://docs.google.com/spreadsheets/d/1C1F_34c7UshEL5JISicBuMjz951IVQ8Q/edit?gid=1525507336#gid=1525507336",
+    "generalLinks": [
+      {
+        "title": "Cronograma General (con una hoja por materia)",
+        "badge": "CRONOGRAMA",
+        "badgeClass": "b-recurso",
+        "icon": "calendar",
+        "url": "https://docs.google.com/spreadsheets/d/1C1F_34c7UshEL5JISicBuMjz951IVQ8Q/edit?gid=1525507336#gid=1525507336",
+        "localUrl": ""
+      },
+      {
+        "title": "Pautas de Trabajo, Evaluación y Uso del Laboratorio",
+        "badge": "REGLAMENTO",
+        "badgeClass": "b-apunte",
+        "icon": "doc",
+        "url": "PEGAR_LINK_DRIVE",
+        "localUrl": ""
+      },
+      {
+        "title": "Herramientas y Software Gratuito para Practicar en Casa",
+        "badge": "RECURSO",
+        "badgeClass": "b-recurso",
+        "icon": "code",
+        "url": "PEGAR_LINK_DRIVE",
+        "localUrl": ""
+      },
+      {
+        "title": "Carpeta General de Consultas y Entregas",
+        "badge": "DRIVE",
+        "badgeClass": "b-tp",
+        "icon": "folder",
+        "url": "PEGAR_LINK_DRIVE",
+        "localUrl": ""
+      }
+    ],
+    "footerLeft": "Material de estudio y guías prácticas · Departamento de Informática",
+    "footerRight": "Instituto Tecnológico San Bonifacio"
+  },
+  "courses": [
+    {
+      "id": "1ro",
+      "file": "1ro.html",
+      "navLabel": "1° Año",
+      "yearBadge": "1° AÑO",
+      "title": "Computación y Programas Básicos",
+      "shortDesc": "Partes de la computadora, escritorio, carpetas, uso del teclado, PowerPoint, primeros pasos en Word e inicio en programación.",
+      "headerDesc": "Primeros pasos para usar la computadora de forma ordenada, armar documentos y presentaciones y empezar a pensar cómo se programa.",
+      "overviewTitle": "¿Qué vamos a aprender?",
+      "overviewText": "La idea es que te manejes con comodidad en la computadora: saber cómo guardar y ordenar archivos y carpetas, escribir más rápido con el teclado, hacer textos y presentaciones prolijas y dar tus primeros pasos en programación.",
+      "pills": [
+        "Partes de la PC",
+        "Escritorio y Carpetas",
+        "Uso del teclado",
+        "Word",
+        "PowerPoint",
+        "Inicio en Programación"
+      ],
+      "scheduleTitle": "Cronograma General en Google Sheets",
+      "scheduleDesc": "Entrá a la hoja de 1° Año para ver las fechas de clases, temas por semana, entregas y pruebas.",
+      "scheduleUrl": "https://docs.google.com/spreadsheets/d/1C1F_34c7UshEL5JISicBuMjz951IVQ8Q/edit?gid=1525507336#gid=1525507336",
+      "scheduleButton": "Abrir Cronograma ↗",
+      "searchPlaceholder": "Filtrar temas o unidades (ej: Word, carpetas, bloques)...",
+      "footerLabel": "1° Año · Computación y Programas Básicos",
+      "resourcesHeading": "Trabajos Prácticos y Material en Drive",
+      "resourceGroups": [
+        {
+          "code": "DRIVE",
+          "title": "Guía de trabajo, modelos y archivos base",
+          "open": true,
+          "items": [
+            {
+              "type": "PDF · GUÍA",
+              "title": "Guía de Trabajo",
+              "sidebarLabel": "Guía del Curso",
+              "desc": "Documento guía con la teoría, explicaciones paso a paso y consignas del curso.",
+              "url": "PEGAR_LINK_DRIVE",
+              "localUrl": "",
+              "urlLabel": "Abrir en Drive ↗"
+            },
+            {
+              "type": "CARPETA · MODELOS",
+              "title": "Modelos de Ejercitación",
+              "sidebarLabel": "Modelos de Ejercitación",
+              "desc": "Carpeta con ejercicios resueltos y modelos de referencia para comparar resultados.",
+              "url": "PEGAR_LINK_DRIVE",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            },
+            {
+              "type": "CARPETA · INSUMOS",
+              "title": "Archivos Base e Imágenes",
+              "sidebarLabel": "Archivos Base e Imágenes",
+              "desc": "Textos sin formato, plantillas e imágenes necesarias para resolver las prácticas.",
+              "url": "PEGAR_LINK_DRIVE",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            }
+          ]
+        }
+      ],
+      "units": [
+        {
+          "code": "01",
+          "sidebarLabel": "01. Introducción y Escritorio",
+          "title": "Introducción a la Informática y Escritorio",
+          "desc": "Conceptos básicos sobre cómo funciona la computadora y cómo mantener el escritorio ordenado.",
+          "open": true,
+          "topics": [
+            {
+              "code": "1.1",
+              "title": "Hardware, Software y Periféricos",
+              "summary": "Qué partes físicas tiene una compu (teclado, mouse, monitor) y en qué se diferencian de los programas.",
+              "tag": "BÁSICOS"
+            },
+            {
+              "code": "1.2",
+              "title": "Manejo del Escritorio y Ventanas",
+              "summary": "Cómo usar la barra de tareas, el menú inicio y mover o acomodar ventanas.",
+              "tag": "ESCRITORIO"
+            },
+            {
+              "code": "1.3",
+              "title": "Archivos y Carpetas",
+              "summary": "Crear, renombrar, mover, copiar y ordenar carpetas para encontrar todo fácil.",
+              "tag": "ARCHIVOS"
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "sidebarLabel": "02. Mecanografía",
+          "title": "Mecanografía y Manejo del Teclado",
+          "desc": "Técnicas para escribir con mayor precisión, buena postura y agilidad utilizando todos los dedos.",
+          "open": false,
+          "topics": [
+            {
+              "code": "2.1",
+              "title": "Postura, Fila Guía y Posición de Dedos",
+              "summary": "Ubicación correcta sobre el teclado (ASDF / JKLÑ) y reconocimiento de teclas especiales.",
+              "tag": "TECLADO"
+            },
+            {
+              "code": "2.2",
+              "title": "Práctica de Velocidad, Tildes y Atajos",
+              "summary": "Ejercitación progresiva de escritura sin mirar el teclado y atajos esenciales (Ctrl+C, Ctrl+V, Ctrl+Z).",
+              "tag": "MECANOGRAFÍA"
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "sidebarLabel": "03. Word",
+          "title": "Word — Armado de Textos",
+          "desc": "Creación y edición de textos escolares prolijos con formato adecuado para entregas.",
+          "open": false,
+          "topics": [
+            {
+              "code": "3.1",
+              "title": "Formato de Fuente y Párrafos",
+              "summary": "Tipografías, tamaños, alineación, interlineado, sangrías, viñetas y listas numeradas.",
+              "tag": "WORD · FORMATO"
+            },
+            {
+              "code": "3.2",
+              "title": "Imágenes, Tablas y Diseño de Página",
+              "summary": "Inserción y ajuste de imágenes, tablas simples, márgenes, orientación y guardado en PDF.",
+              "tag": "WORD · DISEÑO"
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "sidebarLabel": "04. PowerPoint",
+          "title": "Presentaciones — PowerPoint",
+          "desc": "Diseño de diapositivas claras y atractivas para comunicar ideas y acompañar exposiciones orales.",
+          "open": false,
+          "topics": [
+            {
+              "code": "4.1",
+              "title": "Estructura de Diapositivas y Diseño Visual",
+              "summary": "Selección de plantillas, jerarquía de texto, contraste y combinación equilibrada con imágenes.",
+              "tag": "POWERPOINT"
+            },
+            {
+              "code": "4.2",
+              "title": "Transiciones, Animaciones y Exposición",
+              "summary": "Uso moderado de efectos de movimiento y criterios para presentar frente al curso.",
+              "tag": "PRESENTACIÓN"
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "sidebarLabel": "05. Primeros pasos programando",
+          "title": "Inicio en Programación",
+          "desc": "Introducción al pensamiento computacional: dividir problemas en pasos ordenados e instrucciones precisas.",
+          "open": false,
+          "topics": [
+            {
+              "code": "5.1",
+              "title": "Algoritmos y Secuencias de Instrucciones",
+              "summary": "Qué es un algoritmo, orden lógico de pasos y detección de errores simples.",
+              "tag": "ALGORITMOS"
+            },
+            {
+              "code": "5.2",
+              "title": "Primeros Programas con Bloques y Repeticiones",
+              "summary": "Resolución de desafíos interactivos usando eventos, movimientos y repeticiones simples.",
+              "tag": "BLOQUES"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2do",
+      "file": "2do.html",
+      "navLabel": "2° Año",
+      "yearBadge": "2° AÑO",
+      "title": "Word y Lógica",
+      "shortDesc": "Armado prolijo de documentos en Word y primeros pasos para programar usando decisiones y repeticiones.",
+      "headerDesc": "Cómo armar documentos prolijos y largos en Word, y primeros pasos para programar usando variables, decisiones y repeticiones.",
+      "overviewTitle": "¿Qué vamos a aprender?",
+      "overviewText": "A trabajar en Word de forma más rápida y ordenada —usando títulos automáticos, índices, secciones y tablas— y a empezar con la lógica de programación para resolver problemas con decisiones y repeticiones.",
+      "pills": [
+        "Estilos e Índices",
+        "Encabezados y Secciones",
+        "Columnas y Tablas",
+        "Variables y Datos",
+        "Decisiones (Si / Sino)",
+        "Repeticiones"
+      ],
+      "scheduleTitle": "Cronograma General en Google Sheets",
+      "scheduleDesc": "Entrá a la hoja de 2° Año para ver la planificación semanal, fechas de entrega y evaluaciones.",
+      "scheduleUrl": "https://docs.google.com/spreadsheets/d/1C1F_34c7UshEL5JISicBuMjz951IVQ8Q/edit?gid=1525507336#gid=1525507336",
+      "scheduleButton": "Abrir Cronograma ↗",
+      "searchPlaceholder": "Filtrar temas o unidades (ej: estilos, índices, ciclos)...",
+      "footerLabel": "2° Año · Word y Lógica",
+      "resourcesHeading": "Trabajos Prácticos y Material en Drive",
+      "resourceGroups": [
+        {
+          "code": "DRIVE",
+          "title": "Guía de trabajo, modelos de ejercitación y archivos base",
+          "open": true,
+          "items": [
+            {
+              "type": "PDF · GUÍA",
+              "title": "Guía de Trabajo",
+              "sidebarLabel": "Guía del Curso",
+              "desc": "Documento guía con la teoría, explicaciones paso a paso y consignas del curso.",
+              "url": "https://drive.google.com/file/d/1s_S0F1JtgfDw4OKpMZGcpRpt0KHv0DCi/view?usp=sharing",
+              "localUrl": "",
+              "urlLabel": "Abrir en Drive ↗"
+            },
+            {
+              "type": "CARPETA · MODELOS",
+              "title": "Modelos de Ejercitación",
+              "sidebarLabel": "Modelos de Ejercitación",
+              "desc": "Carpeta con ejercicios resueltos y modelos de referencia para comparar resultados.",
+              "url": "https://drive.google.com/drive/folders/1GKa012zEZhGRCke4I1kSxk2vwbnsLOt3?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            },
+            {
+              "type": "CARPETA · INSUMOS",
+              "title": "Archivos Base e Imágenes",
+              "sidebarLabel": "Archivos Base e Imágenes",
+              "desc": "Textos sin formato, plantillas e imágenes necesarias para resolver las prácticas.",
+              "url": "https://drive.google.com/drive/folders/1zZA34VEBEkVyKkH8yspdnZIO5a3AUKi5?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            }
+          ]
+        }
+      ],
+      "units": [
+        {
+          "code": "01",
+          "sidebarLabel": "01. Orden y estructura en Word",
+          "title": "Orden y estructura en Word",
+          "desc": "Cómo organizar trabajos largos usando estilos de título, índices automáticos y numeración de páginas.",
+          "open": true,
+          "topics": [
+            {
+              "code": "1.1",
+              "title": "Estilos de título e índice automático",
+              "summary": "Cómo usar los estilos para armar un índice que se actualiza solo cuando cambiás el texto.",
+              "tag": "WORD · ÍNDICE"
+            },
+            {
+              "code": "1.2",
+              "title": "Saltos de sección, encabezados y pies de página",
+              "summary": "Poner una carátula sin número de página, hojas acostadas en el mismo archivo y encabezados distintos.",
+              "tag": "WORD · PÁGINAS"
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "sidebarLabel": "02. Diseño y tablas en Word",
+          "title": "Diseño y tablas en Word",
+          "desc": "Herramientas de Word para que los informes, folletos y trabajos queden prolijos y fáciles de leer.",
+          "open": false,
+          "topics": [
+            {
+              "code": "2.1",
+              "title": "Columnas, letra capital y cuadros de texto",
+              "summary": "Acomodar el texto como en un diario o folleto y ubicar imágenes o cuadros donde quieras.",
+              "tag": "WORD · DISEÑO"
+            },
+            {
+              "code": "2.2",
+              "title": "Tablas, notas al pie y guardado en PDF",
+              "summary": "Unir celdas, repetir títulos de una tabla en la hoja siguiente, agregar notas al pie y pasar a PDF.",
+              "tag": "WORD · TABLAS"
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "sidebarLabel": "03. Variables y datos",
+          "title": "Variables y cálculos simples",
+          "desc": "Primeros programas que guardan datos, hacen cuentas y le muestran mensajes a quien los usa.",
+          "open": false,
+          "topics": [
+            {
+              "code": "3.1",
+              "title": "Variables y tipos de datos",
+              "summary": "Guardar números y textos en variables, pedir datos y mostrar resultados en pantalla.",
+              "tag": "LÓGICA · DATOS"
+            },
+            {
+              "code": "3.2",
+              "title": "Cuentas y comparaciones",
+              "summary": "Sumar, restar, comparar valores (mayor, menor, igual) y combinar condiciones (Y, O, NO).",
+              "tag": "LÓGICA · CUENTAS"
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "sidebarLabel": "04. Decisiones (Si / Sino)",
+          "title": "Decisiones (Condicionales)",
+          "desc": "Cómo hacer que un programa elija distintos caminos según si se cumple o no una condición.",
+          "open": false,
+          "topics": [
+            {
+              "code": "4.1",
+              "title": "Condicional simple y doble (Si / Sino)",
+              "summary": "Revisar un dato y mostrar una respuesta diferente según el caso.",
+              "tag": "LÓGICA · SI / SINO"
+            },
+            {
+              "code": "4.2",
+              "title": "Varias opciones al mismo tiempo",
+              "summary": "Resolver ejemplos de la vida diaria con varios casos (notas, descuentos o menús de opciones).",
+              "tag": "LÓGICA · OPCIONES"
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "sidebarLabel": "05. Repeticiones",
+          "title": "Repeticiones (Ciclos)",
+          "desc": "Cómo repetir pasos automáticamente sin tener que escribir las mismas instrucciones una y otra vez.",
+          "open": false,
+          "topics": [
+            {
+              "code": "5.1",
+              "title": "Repetir una cantidad fija (Para / Repetir)",
+              "summary": "Usar contadores para repetir algo varias veces y sumar resultados.",
+              "tag": "LÓGICA · PARA"
+            },
+            {
+              "code": "5.2",
+              "title": "Repetir mientras se cumpla una condición (Mientras)",
+              "summary": "Seguir repitiendo hasta que pase algo puntual, como controlar datos mal escritos.",
+              "tag": "LÓGICA · MIENTRAS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3ro",
+      "file": "3ro.html",
+      "navLabel": "3° Año",
+      "yearBadge": "3° AÑO",
+      "title": "Excel y Programación",
+      "shortDesc": "Planillas de cálculo con fórmulas, búsquedas y gráficos, y programación usando funciones y listas.",
+      "headerDesc": "Armado de planillas en Excel para ordenar datos y hacer cálculos automáticos, junto con programación usando funciones y listas.",
+      "overviewTitle": "¿Qué vamos a aprender?",
+      "overviewText": "A usar Excel para organizar información, automatizar cuentas, buscar datos y hacer gráficos, y a dar un paso más en programación creando funciones reutilizables y trabajando con listas.",
+      "pills": [
+        "Celdas fijas ($)",
+        "Formato condicional",
+        "Funciones lógicas (SI, Y, O)",
+        "Búsquedas (BUSCARV / BUSCARX)",
+        "Funciones en código",
+        "Listas"
+      ],
+      "scheduleTitle": "Cronograma General en Google Sheets",
+      "scheduleDesc": "Entrá a la hoja de 3° Año para revisar las fechas de clases, trabajos de Excel y prácticas de código.",
+      "scheduleUrl": "https://docs.google.com/spreadsheets/d/1C1F_34c7UshEL5JISicBuMjz951IVQ8Q/edit?gid=1525507336#gid=1525507336",
+      "scheduleButton": "Abrir Cronograma ↗",
+      "searchPlaceholder": "Filtrar temas o unidades (ej: BUSCARV, listas, funciones)...",
+      "footerLabel": "3° Año · Excel y Programación",
+      "resourcesHeading": "Guías y Trabajos Prácticos en Drive",
+      "resourceGroups": [
+        {
+          "code": "GUÍA 1",
+          "title": "Consignas y archivos de trabajo — Guía 1",
+          "open": true,
+          "items": [
+            {
+              "type": "PDF · GUÍA 1",
+              "title": "Consignas Guía 1",
+              "sidebarLabel": "Consignas Guía 1",
+              "desc": "Documento con las actividades, consignas y pautas de resolución de la Guía 1.",
+              "url": "https://drive.google.com/file/d/176PhjSm_F6xpyeM3P1XsejpvScq3arKW/view?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir en Drive ↗"
+            },
+            {
+              "type": "CARPETA · GUÍA 1",
+              "title": "Archivos Guía 1",
+              "sidebarLabel": "Archivos Guía 1",
+              "desc": "Carpeta con las planillas base y materiales necesarios para trabajar la Guía 1.",
+              "url": "https://drive.google.com/drive/folders/1FWJ3jg_FoERTwpkmszAtr7QZhYNJo983?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            }
+          ]
+        },
+        {
+          "code": "GUÍA 2",
+          "title": "Consignas, archivos base y resueltos — Guía 2",
+          "open": true,
+          "items": [
+            {
+              "type": "PDF · GUÍA 2",
+              "title": "Consignas Guía 2",
+              "sidebarLabel": "Consignas Guía 2",
+              "desc": "Documento con los enunciados y ejercicios propuestos para la Guía 2.",
+              "url": "https://drive.google.com/file/d/14sBPHRqd01JbRx4SxjwQXbrLdxG5Q-tj/view?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir en Drive ↗"
+            },
+            {
+              "type": "CARPETA · INSUMOS",
+              "title": "Archivos para Trabajar Guía 2",
+              "sidebarLabel": "Archivos Guía 2",
+              "desc": "Carpeta con los archivos base e insumos necesarios para resolver la Guía 2.",
+              "url": "https://drive.google.com/drive/folders/1pmX29Rk4g3oFWkVk_QRD4Mys58Uw8gkH?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            },
+            {
+              "type": "CARPETA · RESUELTOS",
+              "title": "Ejercicios Resueltos Guía 2",
+              "sidebarLabel": "Resueltos Guía 2",
+              "desc": "Carpeta con modelos y soluciones de referencia para verificar tus resultados.",
+              "url": "https://drive.google.com/drive/folders/1_Fuo74_UG_Kj8fXtrpZUeLxxSohRGydn?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            }
+          ]
+        }
+      ],
+      "units": [
+        {
+          "code": "01",
+          "sidebarLabel": "01. Fórmulas y orden en Excel",
+          "title": "Planillas y orden de datos",
+          "desc": "Modelado confiable de tablas, control de errores de ingreso y visualización rápida de datos.",
+          "open": true,
+          "topics": [
+            {
+              "code": "1.1",
+              "title": "Referencias Relativas, Absolutas y Mixtas",
+              "summary": "Fijación de celdas con el símbolo $, arrastre de fórmulas y cálculo entre distintas hojas.",
+              "tag": "EXCEL · FÓRMULAS"
+            },
+            {
+              "code": "1.2",
+              "title": "Formato Condicional y Validación de Datos",
+              "summary": "Reglas visuales automáticas, escalas de color y listas desplegables para evitar errores de carga.",
+              "tag": "EXCEL · DATOS"
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "sidebarLabel": "02. Funciones lógicas y búsquedas",
+          "title": "Funciones Lógicas, de Búsqueda y Análisis",
+          "desc": "Automatización de criterios, cruce de tablas y construcción de resúmenes gráficos.",
+          "open": false,
+          "topics": [
+            {
+              "code": "2.1",
+              "title": "Funciones Lógicas (SI, SI anidado, Y, O)",
+              "summary": "Evaluación de condiciones múltiples y funciones condicionales estadísticas (CONTAR.SI, SUMAR.SI).",
+              "tag": "EXCEL · LÓGICA"
+            },
+            {
+              "code": "2.2",
+              "title": "Funciones de Búsqueda (BUSCARV / BUSCARX)",
+              "summary": "Relación entre tablas de catálogo y registros mediante búsqueda exacta y manejo de errores (SI.ERROR).",
+              "tag": "EXCEL · BÚSQUEDA"
+            },
+            {
+              "code": "2.3",
+              "title": "Gráficos y Tablas Dinámicas",
+              "summary": "Agrupación y resumen de grandes volúmenes de registros con gráficos comparativos claros.",
+              "tag": "EXCEL · ANÁLISIS"
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "sidebarLabel": "03. Funciones en código",
+          "title": "Programación Estructurada y Funciones",
+          "desc": "Dividir un programa en partes más chicas para que sea más fácil de entender y volver a usar.",
+          "open": false,
+          "topics": [
+            {
+              "code": "3.1",
+              "title": "Crear y usar funciones",
+              "summary": "Para qué sirve separar un problema en partes, cómo escribir una función y cómo llamarla.",
+              "tag": "CÓDIGO · FUNCIONES"
+            },
+            {
+              "code": "3.2",
+              "title": "Datos de entrada y resultados (return)",
+              "summary": "Pasarle datos a una función, usar variables adentro y devolver un resultado con return.",
+              "tag": "CÓDIGO · RETURN"
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "sidebarLabel": "04. Listas",
+          "title": "Listas y Estructuras de Datos",
+          "desc": "Almacenamiento de colecciones de elementos y procesamiento automático mediante ciclos.",
+          "open": false,
+          "topics": [
+            {
+              "code": "4.1",
+              "title": "Creación, Índices y Métodos de Listas",
+              "summary": "Acceso por posición, agregar, quitar y modificar elementos dentro de una lista.",
+              "tag": "CÓDIGO · LISTAS"
+            },
+            {
+              "code": "4.2",
+              "title": "Recorrido, Filtrado y Búsqueda en Listas",
+              "summary": "Iteración con ciclos para calcular promedios, máximos, mínimos y filtrar elementos según criterio.",
+              "tag": "CÓDIGO · RECORRIDO"
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "sidebarLabel": "05. Trabajo final",
+          "title": "Proyecto Integrador de Código",
+          "desc": "Aplicación conjunta de funciones, condicionales, ciclos y listas en un problema completo.",
+          "open": false,
+          "topics": [
+            {
+              "code": "5.1",
+              "title": "Trabajo Integrador: Sistema de Gestión en Consola",
+              "summary": "Diseño de menú interactivo, carga de datos en listas, consultas y reporte de estadísticas.",
+              "tag": "PROYECTO FINAL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5to",
+      "file": "5to.html",
+      "navLabel": "5° Año",
+      "yearBadge": "5° AÑO",
+      "title": "Diseño y Photoshop",
+      "shortDesc": "Edición de fotos e imágenes en Adobe Photoshop: capas, recortes, máscaras, arreglo de color y armado de diseños.",
+      "headerDesc": "Edición de fotos e imágenes, trabajo por capas sin arruinar la imagen original, arreglo de color y armado de diseños.",
+      "overviewTitle": "¿Qué vamos a aprender?",
+      "overviewText": "A entender cómo funcionan las imágenes digitales y a usar Adobe Photoshop de forma ordenada: trabajar con capas y máscaras para poder corregir cuando haga falta, recortar bien objetos o personas, mejorar la luz y el color y armar afiches o portadas.",
+      "pills": [
+        "Imagen digital y píxeles",
+        "Capas y fusiones",
+        "Recortes y selecciones",
+        "Máscaras",
+        "Retoque de fotos",
+        "Armado de diseños"
+      ],
+      "scheduleTitle": "Cronograma General en Google Sheets",
+      "scheduleDesc": "Entrá a la hoja de 5° Año para ver las fechas de clases, prácticas, entregas y proyecto final.",
+      "scheduleUrl": "https://docs.google.com/spreadsheets/d/1C1F_34c7UshEL5JISicBuMjz951IVQ8Q/edit?gid=1525507336#gid=1525507336",
+      "scheduleButton": "Abrir Cronograma ↗",
+      "searchPlaceholder": "Filtrar temas o unidades (ej: capas, máscaras, retoque)...",
+      "footerLabel": "5° Año · Diseño y Photoshop",
+      "resourcesHeading": "Trabajos Prácticos y Material en Drive",
+      "resourceGroups": [
+        {
+          "code": "DRIVE",
+          "title": "Guía de trabajo, modelos y archivos base",
+          "open": true,
+          "items": [
+            {
+              "type": "CARPETA · EJERCICIOS",
+              "title": "Carpeta con Ejercicios de Photoshop",
+              "sidebarLabel": "Carpeta de Ejercicios",
+              "desc": "Carpeta en Drive con los ejercicios y consignas para practicar Photoshop.",
+              "url": "https://drive.google.com/drive/folders/1MakKxYNXDwqVEPwGjP-u7VO_Cxi2uRyI?usp=drive_link",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            },
+            {
+              "type": "PDF · GUÍA",
+              "title": "Guía de Trabajo",
+              "sidebarLabel": "Guía del Curso",
+              "desc": "Documento guía con la teoría, explicaciones paso a paso y consignas del curso.",
+              "url": "PEGAR_LINK_DRIVE",
+              "localUrl": "",
+              "urlLabel": "Abrir en Drive ↗"
+            },
+            {
+              "type": "CARPETA · MODELOS",
+              "title": "Modelos de Ejercitación",
+              "sidebarLabel": "Modelos de Ejercitación",
+              "desc": "Carpeta con composiciones resueltas y modelos de referencia para comparar resultados.",
+              "url": "PEGAR_LINK_DRIVE",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            },
+            {
+              "type": "CARPETA · INSUMOS",
+              "title": "Archivos Base e Imágenes",
+              "sidebarLabel": "Archivos Base e Imágenes",
+              "desc": "Fotografías en alta resolución, archivos PSD base e insumos para las prácticas.",
+              "url": "PEGAR_LINK_DRIVE",
+              "localUrl": "",
+              "urlLabel": "Abrir carpeta ↗"
+            }
+          ]
+        }
+      ],
+      "units": [
+        {
+          "code": "01",
+          "sidebarLabel": "01. Imagen Digital y Entorno",
+          "title": "Fundamentos de Imagen Digital y Entorno",
+          "desc": "Comprensión técnica del píxel, resolución, formatos y organización del espacio de trabajo en Photoshop.",
+          "open": true,
+          "topics": [
+            {
+              "code": "1.1",
+              "title": "Mapa de Bits, Resolución (PPP) y Modos de Color",
+              "summary": "Diferencia entre imagen raster y vectorial, RGB vs. CMYK y elección de formatos (PSD, JPG, PNG).",
+              "tag": "IMAGEN DIGITAL"
+            },
+            {
+              "code": "1.2",
+              "title": "Interfaz, Mesa de Trabajo y Transformaciones",
+              "summary": "Paneles principales, zoom, guías, reglas y transformación libre respetando proporciones.",
+              "tag": "ENTORNO PS"
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "sidebarLabel": "02. Capas y Selecciones",
+          "title": "Trabajo con Capas y Selecciones",
+          "desc": "Estructura de proyectos por capas y recorte limpio de objetos o personas.",
+          "open": false,
+          "topics": [
+            {
+              "code": "2.1",
+              "title": "Capas, Grupos, Opacidad y Modos de Fusión",
+              "summary": "Orden jerárquico, bloqueo, objetos inteligentes y fusión visual (Multiplicar, Trama, Superponer).",
+              "tag": "CAPAS"
+            },
+            {
+              "code": "2.2",
+              "title": "Herramientas de Selección y Perfeccionar Bordes",
+              "summary": "Marco, lazo, selección rápida, selección de sujeto y ajuste fino en cabello o bordes complejos.",
+              "tag": "SELECCIONES"
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "sidebarLabel": "03. Máscaras y Recortes",
+          "title": "Máscaras y Recortes No Destructivos",
+          "desc": "Ocultar y revelar sectores sin borrar información original para lograr integraciones naturales.",
+          "open": false,
+          "topics": [
+            {
+              "code": "3.1",
+              "title": "Máscaras de Capa y Transiciones con Degradado",
+              "summary": "Pintar en blanco y negro sobre máscaras, bordes suavizados y doble exposición básica.",
+              "tag": "MÁSCARAS"
+            },
+            {
+              "code": "3.2",
+              "title": "Máscaras de Recorte y Fotomontaje",
+              "summary": "Contener imágenes dentro de formas o tipografías e integrar elementos con sombras coherentes.",
+              "tag": "FOTOMONTAJE"
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "sidebarLabel": "04. Retoque y Color",
+          "title": "Retoque Fotográfico y Corrección de Color",
+          "desc": "Mejora de iluminación, contraste, tono y limpieza de imperfecciones manteniendo textura natural.",
+          "open": false,
+          "topics": [
+            {
+              "code": "4.1",
+              "title": "Capas de Ajuste (Niveles, Curvas y Tono/Saturación)",
+              "summary": "Corrección no destructiva de exposición, balance de color y creación de atmósferas cromáticas.",
+              "tag": "COLOR · AJUSTES"
+            },
+            {
+              "code": "4.2",
+              "title": "Restauración con Pincel Corrector y Tampón de Clonar",
+              "summary": "Eliminación de objetos no deseados, relleno según contenido y retoque limpio de superficies.",
+              "tag": "RETOQUE"
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "sidebarLabel": "05. Composición y Proyecto",
+          "title": "Composición Gráfica y Proyecto Final",
+          "desc": "Integración de imagen, tipografía y jerarquía visual en piezas comunicacionales reales.",
+          "open": false,
+          "topics": [
+            {
+              "code": "5.1",
+              "title": "Tipografía, Estilos de Capa y Jerarquía Visual",
+              "summary": "Combinación de fuentes, legibilidad, sombreados sutiles y armado de afiches o portadas.",
+              "tag": "COMPOSICIÓN"
+            },
+            {
+              "code": "5.2",
+              "title": "Proyecto Integrador: Pieza Gráfica y Exportación",
+              "summary": "Desarrollo de campaña o póster completo desde el boceto hasta la exportación optimizada.",
+              "tag": "PROYECTO FINAL"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

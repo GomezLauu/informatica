@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor del Portal | Informática ITSB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: var(--color-gris-claro);
+        }
+        .admin-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 4rem;
+        }
+        .admin-toolbar {
+            background: var(--color-blanco);
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .admin-toolbar-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .admin-toolbar-left h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: var(--color-azul-oscuro);
+        }
+        .admin-status {
+            font-size: 0.85rem;
+            color: var(--color-texto-suave);
+        }
+        .admin-status.is-dirty {
+            color: var(--color-rojo-oscuro);
+            font-weight: 600;
+        }
+        .admin-status.is-ok {
+            color: #166534;
+            font-weight: 600;
+        }
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .btn-admin {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: 4px;
+            border: 1px solid var(--color-borde);
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background var(--transition-fast), border-color var(--transition-fast);
+        }
+        .btn-admin:hover {
+            background: var(--color-azul-suave);
+            border-color: var(--color-azul);
+        }
+        .btn-admin.is-primary {
+            background: var(--color-azul);
+            border-color: var(--color-azul);
+            color: var(--color-blanco);
+        }
+        .btn-admin.is-primary:hover {
+            background: var(--color-azul-oscuro);
+        }
+        .btn-admin.is-accent {
+            background: var(--color-rojo);
+            border-color: var(--color-rojo);
+            color: var(--color-blanco);
+        }
+        .btn-admin.is-accent:hover {
+            background: var(--color-rojo-oscuro);
+        }
+        .btn-admin.is-danger {
+            color: var(--color-rojo-oscuro);
+            border-color: #F3C4C8;
+            background: var(--color-rojo-suave);
+            padding: 0.3rem 0.65rem;
+            font-size: 0.8rem;
+        }
+        .btn-admin.is-small {
+            padding: 0.35rem 0.7rem;
+            font-size: 0.82rem;
+        }
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+        }
+        .admin-tab {
+            padding: 0.55rem 1rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 4px;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .admin-tab.is-active {
+            background: var(--color-azul);
+            border-color: var(--color-azul);
+            color: var(--color-blanco);
+        }
+        .editor-card {
+            background: var(--color-blanco);
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .editor-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--color-borde);
+        }
+        .editor-card-head h2,
+        .editor-card-head h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--color-azul-oscuro);
+        }
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+        .field-full {
+            grid-column: 1 / -1;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .field label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-texto-suave);
+        }
+        .field input[type="text"],
+        .field input[type="url"],
+        .field textarea,
+        .field select {
+            width: 100%;
+            padding: 0.5rem 0.65rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--color-texto);
+            background: var(--color-blanco);
+        }
+        .field textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+        .field-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.85rem;
+            color: var(--color-texto);
+            cursor: pointer;
+        }
+        .item-box {
+            border: 1px solid var(--color-borde);
+            border-radius: 5px;
+            padding: 0.85rem;
+            background: #FAFBFC;
+            margin-bottom: 0.75rem;
+        }
+        .item-box-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-azul);
+        }
+        .notice-box {
+            background: var(--color-azul-suave);
+            border: 1px solid #C6D4F0;
+            color: var(--color-azul-oscuro);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+        }
+        .help-hint {
+            font-size: 0.78rem;
+            color: var(--color-texto-suave);
+        }
+        .login-card {
+            max-width: 420px;
+            margin: 3rem auto;
+            background: var(--color-blanco);
+            border: 1px solid var(--color-borde);
+            border-radius: 8px;
+            padding: 1.75rem;
+        }
+        .login-card h2 {
+            margin: 0 0 0.4rem;
+            font-size: 1.25rem;
+            color: var(--color-azul-oscuro);
+        }
+        .login-card p {
+            margin: 0 0 1.1rem;
+            font-size: 0.9rem;
+            color: var(--color-texto-suave);
+        }
+        .login-error {
+            margin-top: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            background: var(--color-rojo-suave);
+            border: 1px solid #F3C4C8;
+            color: var(--color-rojo-oscuro);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 720px) {
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo del Instituto Tecnológico San Bonifacio" class="brand-logo">
+                <span class="brand-text">
+                    <span class="brand-inst">ITSB</span>
+                    <span class="brand-dept">Editor del Portal</span>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">Ver Inicio</a>
+                <a href="1ro.html" class="nav-link">1° Año</a>
+                <a href="2do.html" class="nav-link">2° Año</a>
+                <a href="3ro.html" class="nav-link">3° Año</a>
+                <a href="5to.html" class="nav-link">5° Año</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-wrap">
+        <section id="login-screen" class="login-card" hidden>
+            <h2>Acceso docente</h2>
+            <p>Ingresá tu clave para editar los textos, unidades y links del portal y guardar directo en <code>datos.json</code>.</p>
+            <form id="login-form">
+                <div class="field" style="margin-bottom:0.85rem;">
+                    <label for="login-password">Clave docente</label>
+                    <input id="login-password" type="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn-admin is-primary" style="width:100%; justify-content:center;">Entrar al editor</button>
+            </form>
+            <div id="login-error" class="login-error" hidden></div>
+        </section>
+
+        <div id="editor-shell">
+        <div class="admin-toolbar">
+            <div class="admin-toolbar-left">
+                <h1>Panel para editar el contenido (sin tocar código)</h1>
+                <span id="admin-status" class="admin-status">Cargando datos...</span>
+            </div>
+            <div class="admin-actions">
+                <label class="btn-admin" style="margin:0;">
+                    Abrir datos.json
+                    <input id="file-import" type="file" accept=".json" hidden>
+                </label>
+                <button type="button" id="btn-save-server" class="btn-admin is-primary">Guardar directo (.exe)</button>
+                <button type="button" id="btn-download" class="btn-admin is-accent">Descargar datos.json</button>
+                <button type="button" id="btn-logout" class="btn-admin" hidden>Cerrar sesión</button>
+            </div>
+        </div>
+
+        <div id="admin-notice" class="notice-box" hidden></div>
+
+        <div id="admin-tabs" class="admin-tabs" role="tablist"></div>
+        <div id="admin-content"></div>
+        </div>
+    </main>
+
+    <script>
+        let portalData = null;
+        let activeTab = new URLSearchParams(window.location.search).get('curso') || 'general';
+        let isDirty = false;
+        let isLocalServer = false;
+
+        const loginScreen = document.getElementById('login-screen');
+        const loginForm = document.getElementById('login-form');
+        const loginPassword = document.getElementById('login-password');
+        const loginError = document.getElementById('login-error');
+        const editorShell = document.getElementById('editor-shell');
+        const btnLogout = document.getElementById('btn-logout');
+        const btnSaveServer = document.getElementById('btn-save-server');
+        const statusEl = document.getElementById('admin-status');
+        const noticeEl = document.getElementById('admin-notice');
+        const tabsEl = document.getElementById('admin-tabs');
+        const contentEl = document.getElementById('admin-content');
+
+        function escapeAttr(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function setStatus(msg, cls = '') {
+            statusEl.textContent = msg;
+            statusEl.className = 'admin-status' + (cls ? ' ' + cls : '');
+        }
+
+        function showNotice(msg) {
+            noticeEl.textContent = msg;
+            noticeEl.hidden = !msg;
+        }
+
+        function markDirty() {
+            isDirty = true;
+            setStatus('Hay cambios sin guardar.', 'is-dirty');
+        }
+
+        function buildTabs() {
+            if (!portalData) return;
+            const tabs = [
+                { id: 'general', label: 'Inicio y General' },
+                ...(portalData.courses || []).map((c) => ({ id: c.id, label: c.navLabel || c.yearBadge }))
+            ];
+            tabsEl.innerHTML = tabs
+                .map((t) => `<button type="button" class="admin-tab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${escapeAttr(t.id)}">${escapeAttr(t.label)}</button>`)
+                .join('');
+
+            tabsEl.querySelectorAll('.admin-tab').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeTab = btn.dataset.tab;
+                    buildTabs();
+                    renderActiveTab();
+                });
+            });
+        }
+
+        function fieldHtml(label, value, path, options = {}) {
+            const type = options.type || 'text';
+            const full = options.full ? 'field-full' : '';
+            const hint = options.hint ? `<span class="help-hint">${escapeAttr(options.hint)}</span>` : '';
+            if (type === 'textarea') {
+                return `
+                    <div class="field ${full}">
+                        <label>${escapeAttr(label)}</label>
+                        <textarea data-path="${escapeAttr(path)}">${escapeAttr(value)}</textarea>
+                        ${hint}
+                    </div>`;
+            }
+            return `
+                <div class="field ${full}">
+                    <label>${escapeAttr(label)}</label>
+                    <input type="${type}" value="${escapeAttr(value)}" data-path="${escapeAttr(path)}">
+                    ${hint}
+                </div>`;
+        }
+
+        function setByPath(obj, path, value) {
+            const keys = path.split('.');
+            let cur = obj;
+            for (let i = 0; i < keys.length - 1; i++) {
+                cur = cur[keys[i]];
+            }
+            cur[keys[keys.length - 1]] = value;
+        }
+
+        function bindInputs() {
+            contentEl.querySelectorAll('input[data-path], textarea[data-path], select[data-path]').forEach((el) => {
+                const eventName = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
+                el.addEventListener(eventName, () => {
+                    const val = el.type === 'checkbox' ? el.checked : el.value;
+                    if (el.dataset.list === 'lines') {
+                        setByPath(portalData, el.dataset.path, val.split('\n').map((s) => s.trim()).filter(Boolean));
+                    } else if (el.dataset.list === 'commas') {
+                        setByPath(portalData, el.dataset.path, val.split(',').map((s) => s.trim()).filter(Boolean));
+                    } else {
+                        setByPath(portalData, el.dataset.path, val);
+                    }
+                    markDirty();
+                });
+            });
+        }
+
+        function renderGeneralTab() {
+            const site = portalData.site;
+            const rulesHtml = (site.rules || [])
+                .map((r, i) => `
+                    <div class="item-box">
+                        <div class="item-box-head">
+                            <span>Pauta ${i + 1}</span>
+                            <button type="button" class="btn-admin is-danger" data-action="del-rule" data-idx="${i}">Eliminar</button>
+                        </div>
+                        <div class="field-grid">
+                            ${fieldHtml('Título corto', r.label, `site.rules.${i}.label`)}
+                            ${fieldHtml('Explicación', r.text, `site.rules.${i}.text`)}
+                        </div>
+                    </div>`)
+                .join('');
+
+            const linksHtml = (site.generalLinks || [])
+                .map((l, i) => `
+                    <div class="item-box">
+                        <div class="item-box-head">
+                            <span>Link general ${i + 1}</span>
+                            <button type="button" class="btn-admin is-danger" data-action="del-glink" data-idx="${i}">Eliminar</button>
+                        </div>
+                        <div class="field-grid">
+                            ${fieldHtml('Texto visible', l.title, `site.generalLinks.${i}.title`, { full: true })}
+                            ${fieldHtml('Etiqueta', l.badge, `site.generalLinks.${i}.badge`)}
+                            <div class="field">
+                                <label>Ícono</label>
+                                <select data-path="site.generalLinks.${i}.icon">
+                                    <option value="calendar" ${l.icon === 'calendar' ? 'selected' : ''}>Calendario</option>
+                                    <option value="doc" ${l.icon === 'doc' ? 'selected' : ''}>Documento</option>
+                                    <option value="code" ${l.icon === 'code' ? 'selected' : ''}>Código</option>
+                                    <option value="folder" ${l.icon === 'folder' ? 'selected' : ''}>Carpeta</option>
+                                </select>
+                            </div>
+                            ${fieldHtml('Link online (Google Drive / Sheets)', l.url, `site.generalLinks.${i}.url`, { type: 'text' })}
+                            ${fieldHtml('Ruta local opcional (para .exe aula)', l.localUrl || '', `site.generalLinks.${i}.localUrl`, { hint: 'Ej: material/reglamento.pdf' })}
+                        </div>
+                    </div>`)
+                .join('');
+
+            contentEl.innerHTML = `
+                <section class="editor-card">
+                    <div class="editor-card-head"><h2>Portada e inicio</h2></div>
+                    <div class="field-grid">
+                        ${fieldHtml('Institución', site.institution, 'site.institution')}
+                        ${fieldHtml('Departamento', site.department, 'site.department')}
+                        ${fieldHtml('Título principal', site.heroTitle, 'site.heroTitle', { full: true })}
+                        ${fieldHtml('Texto de bienvenida', site.heroIntro, 'site.heroIntro', { type: 'textarea', full: true })}
+                        ${fieldHtml('Link del Cronograma General', site.scheduleUrl, 'site.scheduleUrl', { full: true })}
+                        ${fieldHtml('Pie de página (izquierda)', site.footerLeft, 'site.footerLeft')}
+                        ${fieldHtml('Pie de página (derecha)', site.footerRight, 'site.footerRight')}
+                    </div>
+                </section>
+
+                <section class="editor-card">
+                    <div class="editor-card-head"><h2>¿De qué trata la materia?</h2></div>
+                    <div class="field-grid">
+                        ${fieldHtml('Título de la sección', site.aboutTitle, 'site.aboutTitle', { full: true })}
+                        <div class="field field-full">
+                            <label>Párrafos (un párrafo por línea)</label>
+                            <textarea data-path="site.aboutParagraphs" data-list="lines" style="min-height: 110px;">${escapeAttr((site.aboutParagraphs || []).join('\n'))}</textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="editor-card">
+                    <div class="editor-card-head">
+                        <h2>${escapeAttr(site.rulesTitle || 'Pautas')}</h2>
+                        <button type="button" class="btn-admin is-small" data-action="add-rule">+ Agregar pauta</button>
+                    </div>
+                    ${fieldHtml('Título de la sección', site.rulesTitle, 'site.rulesTitle', { full: true })}
+                    <div style="margin-top:0.85rem;">${rulesHtml}</div>
+                </section>
+
+                <section class="editor-card">
+                    <div class="editor-card-head">
+                        <h2>Links generales de la materia</h2>
+                        <button type="button" class="btn-admin is-small" data-action="add-glink">+ Agregar link</button>
+                    </div>
+                    ${linksHtml}
+                </section>`;
+
+            bindInputs();
+
+            contentEl.querySelector('[data-action="add-rule"]')?.addEventListener('click', () => {
+                site.rules = site.rules || [];
+                site.rules.push({ label: 'Nueva pauta:', text: 'Explicación breve.' });
+                markDirty();
+                renderGeneralTab();
+            });
+            contentEl.querySelectorAll('[data-action="del-rule"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    site.rules.splice(Number(btn.dataset.idx), 1);
+                    markDirty();
+                    renderGeneralTab();
+                });
+            });
+            contentEl.querySelector('[data-action="add-glink"]')?.addEventListener('click', () => {
+                site.generalLinks = site.generalLinks || [];
+                site.generalLinks.push({ title: 'Nuevo recurso', badge: 'RECURSO', badgeClass: 'b-recurso', icon: 'doc', url: 'PEGAR_LINK_DRIVE', localUrl: '' });
+                markDirty();
+                renderGeneralTab();
+            });
+            contentEl.querySelectorAll('[data-action="del-glink"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    site.generalLinks.splice(Number(btn.dataset.idx), 1);
+                    markDirty();
+                    renderGeneralTab();
+                });
+            });
+        }
+
+        function renderCourseTab(courseId) {
+            const cIdx = (portalData.courses || []).findIndex((c) => c.id === courseId);
+            if (cIdx === -1) return;
+            const c = portalData.courses[cIdx];
+            const base = `courses.${cIdx}`;
+
+            const groupsHtml = (c.resourceGroups || [])
+                .map((g, gIdx) => {
+                    const itemsHtml = (g.items || [])
+                        .map((item, iIdx) => `
+                            <div class="item-box">
+                                <div class="item-box-head">
+                                    <span>Recurso ${iIdx + 1}: ${escapeAttr(item.title)}</span>
+                                    <button type="button" class="btn-admin is-danger" data-action="del-res" data-g="${gIdx}" data-i="${iIdx}">Eliminar</button>
+                                </div>
+                                <div class="field-grid">
+                                    ${fieldHtml('Tipo (ej: PDF · GUÍA)', item.type, `${base}.resourceGroups.${gIdx}.items.${iIdx}.type`)}
+                                    ${fieldHtml('Título visible', item.title, `${base}.resourceGroups.${gIdx}.items.${iIdx}.title`)}
+                                    ${fieldHtml('Nombre corto (menú lateral)', item.sidebarLabel || '', `${base}.resourceGroups.${gIdx}.items.${iIdx}.sidebarLabel`)}
+                                    ${fieldHtml('Texto del botón', item.urlLabel || 'Abrir ↗', `${base}.resourceGroups.${gIdx}.items.${iIdx}.urlLabel`)}
+                                    ${fieldHtml('Descripción', item.desc, `${base}.resourceGroups.${gIdx}.items.${iIdx}.desc`, { type: 'textarea', full: true })}
+                                    ${fieldHtml('Link de Google Drive', item.url, `${base}.resourceGroups.${gIdx}.items.${iIdx}.url`)}
+                                    ${fieldHtml('Ruta local opcional (para .exe aula)', item.localUrl || '', `${base}.resourceGroups.${gIdx}.items.${iIdx}.localUrl`, { hint: `Ej: material/${c.id}/guia.pdf` })}
+                                </div>
+                            </div>`)
+                        .join('');
+
+                    return `
+                        <div class="editor-card" style="background:#FDFDFE;">
+                            <div class="editor-card-head">
+                                <h3>Grupo ${gIdx + 1}: ${escapeAttr(g.code)} — ${escapeAttr(g.title)}</h3>
+                                <div style="display:flex; gap:0.4rem;">
+                                    <button type="button" class="btn-admin is-small" data-action="add-res" data-g="${gIdx}">+ Agregar recurso</button>
+                                    <button type="button" class="btn-admin is-danger" data-action="del-group" data-g="${gIdx}">Borrar grupo</button>
+                                </div>
+                            </div>
+                            <div class="field-grid" style="margin-bottom:0.85rem;">
+                                ${fieldHtml('Código corto (ej: DRIVE, GUÍA 1)', g.code, `${base}.resourceGroups.${gIdx}.code`)}
+                                ${fieldHtml('Título del grupo', g.title, `${base}.resourceGroups.${gIdx}.title`)}
+                            </div>
+                            <label class="field-check" style="margin-bottom:0.85rem;">
+                                <input type="checkbox" ${g.open ? 'checked' : ''} data-path="${base}.resourceGroups.${gIdx}.open">
+                                Mostrar abierto al entrar al curso
+                            </label>
+                            ${itemsHtml}
+                        </div>`;
+                })
+                .join('');
+
+            const unitsHtml = (c.units || [])
+                .map((u, uIdx) => {
+                    const topicsHtml = (u.topics || [])
+                        .map((t, tIdx) => `
+                            <div class="item-box">
+                                <div class="item-box-head">
+                                    <span>Tema ${escapeAttr(t.code)} — ${escapeAttr(t.title)}</span>
+                                    <button type="button" class="btn-admin is-danger" data-action="del-topic" data-u="${uIdx}" data-t="${tIdx}">Eliminar</button>
+                                </div>
+                                <div class="field-grid">
+                                    ${fieldHtml('Número (ej: 1.1)', t.code, `${base}.units.${uIdx}.topics.${tIdx}.code`)}
+                                    ${fieldHtml('Etiqueta (ej: WORD · ÍNDICE)', t.tag, `${base}.units.${uIdx}.topics.${tIdx}.tag`)}
+                                    ${fieldHtml('Título del tema', t.title, `${base}.units.${uIdx}.topics.${tIdx}.title`, { full: true })}
+                                    ${fieldHtml('Resumen fácil de entender', t.summary, `${base}.units.${uIdx}.topics.${tIdx}.summary`, { type: 'textarea', full: true })}
+                                </div>
+                            </div>`)
+                        .join('');
+
+                    return `
+                        <div class="editor-card" style="background:#FDFDFE;">
+                            <div class="editor-card-head">
+                                <h3>Unidad ${escapeAttr(u.code)}: ${escapeAttr(u.title)}</h3>
+                                <div style="display:flex; gap:0.4rem;">
+                                    <button type="button" class="btn-admin is-small" data-action="add-topic" data-u="${uIdx}">+ Agregar tema</button>
+                                    <button type="button" class="btn-admin is-danger" data-action="del-unit" data-u="${uIdx}">Borrar unidad</button>
+                                </div>
+                            </div>
+                            <div class="field-grid" style="margin-bottom:0.85rem;">
+                                ${fieldHtml('Número (ej: 01)', u.code, `${base}.units.${uIdx}.code`)}
+                                ${fieldHtml('Nombre en menú lateral', u.sidebarLabel || '', `${base}.units.${uIdx}.sidebarLabel`)}
+                                ${fieldHtml('Título de la unidad', u.title, `${base}.units.${uIdx}.title`, { full: true })}
+                                ${fieldHtml('Descripción corta', u.desc, `${base}.units.${uIdx}.desc`, { type: 'textarea', full: true })}
+                            </div>
+                            <label class="field-check" style="margin-bottom:0.85rem;">
+                                <input type="checkbox" ${u.open ? 'checked' : ''} data-path="${base}.units.${uIdx}.open">
+                                Mostrar abierta al entrar al curso
+                            </label>
+                            ${topicsHtml}
+                        </div>`;
+                })
+                .join('');
+
+            contentEl.innerHTML = `
+                <section class="editor-card">
+                    <div class="editor-card-head">
+                        <h2>Datos principales de ${escapeAttr(c.yearBadge)}</h2>
+                        <a href="${escapeAttr(c.file)}" class="btn-admin is-small" target="_blank" rel="noopener">Abrir página ↗</a>
+                    </div>
+                    <div class="field-grid">
+                        ${fieldHtml('Título del curso', c.title, `${base}.title`, { full: true })}
+                        ${fieldHtml('Resumen en la página de inicio', c.shortDesc, `${base}.shortDesc`, { type: 'textarea', full: true })}
+                        ${fieldHtml('Descripción en la portada del curso', c.headerDesc, `${base}.headerDesc`, { type: 'textarea', full: true })}
+                        ${fieldHtml('Título del cuadro de aprendizaje', c.overviewTitle, `${base}.overviewTitle`, { full: true })}
+                        ${fieldHtml('Texto de lo que se aprende', c.overviewText, `${base}.overviewText`, { type: 'textarea', full: true })}
+                        <div class="field field-full">
+                            <label>Etiquetas / temas clave (separados por coma)</label>
+                            <input type="text" value="${escapeAttr((c.pills || []).join(', '))}" data-path="${base}.pills" data-list="commas">
+                        </div>
+                        ${fieldHtml('Título del banner de cronograma', c.scheduleTitle, `${base}.scheduleTitle`)}
+                        ${fieldHtml('Link del cronograma', c.scheduleUrl, `${base}.scheduleUrl`)}
+                        ${fieldHtml('Texto del banner de cronograma', c.scheduleDesc, `${base}.scheduleDesc`, { full: true })}
+                        ${fieldHtml('Placeholder del buscador', c.searchPlaceholder, `${base}.searchPlaceholder`, { full: true })}
+                    </div>
+                </section>
+
+                <section class="editor-card">
+                    <div class="editor-card-head">
+                        <h2>Materiales, guías y links de Drive</h2>
+                        <button type="button" class="btn-admin is-small" data-action="add-group">+ Nuevo grupo</button>
+                    </div>
+                    ${groupsHtml || '<p class="help-hint">No hay grupos cargados todavía.</p>'}
+                </section>
+
+                <section class="editor-card">
+                    <div class="editor-card-head">
+                        <h2>Unidades y temas</h2>
+                        <button type="button" class="btn-admin is-small" data-action="add-unit">+ Nueva unidad</button>
+                    </div>
+                    ${unitsHtml || '<p class="help-hint">No hay unidades cargadas todavía.</p>'}
+                </section>`;
+
+            bindInputs();
+
+            contentEl.querySelector('[data-action="add-group"]')?.addEventListener('click', () => {
+                c.resourceGroups = c.resourceGroups || [];
+                c.resourceGroups.push({ code: 'DRIVE', title: 'Nuevo grupo de recursos', open: true, items: [] });
+                markDirty();
+                renderCourseTab(courseId);
+            });
+            contentEl.querySelectorAll('[data-action="del-group"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    c.resourceGroups.splice(Number(btn.dataset.g), 1);
+                    markDirty();
+                    renderCourseTab(courseId);
+                });
+            });
+            contentEl.querySelectorAll('[data-action="add-res"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const g = c.resourceGroups[Number(btn.dataset.g)];
+                    g.items = g.items || [];
+                    g.items.push({
+                        type: 'PDF · GUÍA',
+                        title: 'Nuevo recurso',
+                        sidebarLabel: 'Nuevo recurso',
+                        desc: 'Descripción breve.',
+                        url: 'PEGAR_LINK_DRIVE',
+                        localUrl: '',
+                        urlLabel: 'Abrir en Drive ↗'
+                    });
+                    markDirty();
+                    renderCourseTab(courseId);
+                });
+            });
+            contentEl.querySelectorAll('[data-action="del-res"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    c.resourceGroups[Number(btn.dataset.g)].items.splice(Number(btn.dataset.i), 1);
+                    markDirty();
+                    renderCourseTab(courseId);
+                });
+            });
+            contentEl.querySelector('[data-action="add-unit"]')?.addEventListener('click', () => {
+                c.units = c.units || [];
+                const nextNum = String(c.units.length + 1).padStart(2, '0');
+                c.units.push({
+                    code: nextNum,
+                    sidebarLabel: `${nextNum}. Nueva unidad`,
+                    title: 'Nueva unidad',
+                    desc: 'Descripción breve.',
+                    open: true,
+                    topics: []
+                });
+                markDirty();
+                renderCourseTab(courseId);
+            });
+            contentEl.querySelectorAll('[data-action="del-unit"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    c.units.splice(Number(btn.dataset.u), 1);
+                    markDirty();
+                    renderCourseTab(courseId);
+                });
+            });
+            contentEl.querySelectorAll('[data-action="add-topic"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const uIdx = Number(btn.dataset.u);
+                    const u = c.units[uIdx];
+                    u.topics = u.topics || [];
+                    u.topics.push({
+                        code: `${uIdx + 1}.${u.topics.length + 1}`,
+                        title: 'Nuevo tema',
+                        summary: 'Explicación breve en palabras simples.',
+                        tag: 'TEMA'
+                    });
+                    markDirty();
+                    renderCourseTab(courseId);
+                });
+            });
+            contentEl.querySelectorAll('[data-action="del-topic"]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    c.units[Number(btn.dataset.u)].topics.splice(Number(btn.dataset.t), 1);
+                    markDirty();
+                    renderCourseTab(courseId);
+                });
+            });
+        }
+
+        function renderActiveTab() {
+            if (!portalData) return;
+            if (activeTab === 'general') {
+                renderGeneralTab();
+            } else {
+                renderCourseTab(activeTab);
+            }
+        }
+
+        // Importar archivo manual
+        document.getElementById('file-import').addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    portalData = JSON.parse(String(reader.result));
+                    isDirty = false;
+                    showNotice('');
+                    setStatus(`Archivo cargado: ${file.name}`, 'is-ok');
+                    buildTabs();
+                    renderActiveTab();
+                } catch (err) {
+                    setStatus('El archivo seleccionado no es un JSON válido.', 'is-dirty');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        });
+
+        // Descargar datos.json
+        document.getElementById('btn-download').addEventListener('click', () => {
+            if (!portalData) return;
+            const blob = new Blob([JSON.stringify(portalData, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'datos.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            isDirty = false;
+            setStatus('Descargaste datos.json. Reemplazá el archivo en la carpeta del proyecto (o subilo a GitHub).', 'is-ok');
+        });
+
+        // Guardar directo al servidor local / futuro .exe (POST /api/guardar)
+        btnSaveServer.addEventListener('click', async () => {
+            if (!portalData) return;
+            try {
+                const res = await fetch('/api/guardar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(portalData, null, 2)
+                });
+                if (res.ok) {
+                    isDirty = false;
+                    setStatus('Guardado directo en datos.json (se hizo copia en datos.backup.json).', 'is-ok');
+                    showNotice('');
+                } else if (res.status === 401) {
+                    showLogin('Tu sesión venció. Volvé a ingresar tu clave.');
+                } else {
+                    const errData = await res.json().catch(() => ({}));
+                    showNotice(errData.error || 'No se pudo guardar en el servidor.');
+                }
+            } catch {
+                showNotice('El guardado directo funciona cuando corrés el portal con servidor_aula.py (o el futuro .exe). Por ahora usá "Descargar datos.json".');
+                setStatus('Usá "Descargar datos.json" para guardar.', 'is-dirty');
+            }
+        });
+
+        function showLogin(msg = '') {
+            loginScreen.hidden = false;
+            editorShell.hidden = true;
+            if (msg) {
+                loginError.textContent = msg;
+                loginError.hidden = false;
+            } else {
+                loginError.hidden = true;
+            }
+            loginPassword.focus();
+        }
+
+        function showEditor() {
+            loginScreen.hidden = true;
+            editorShell.hidden = false;
+        }
+
+        async function loadDataFromServer() {
+            const res = await fetch('datos.json', { cache: 'no-store' });
+            if (!res.ok) throw new Error('No se pudo leer datos.json');
+            portalData = await res.json();
+            const validTab = activeTab === 'general' || (portalData.courses || []).some((c) => c.id === activeTab);
+            if (!validTab) activeTab = 'general';
+            buildTabs();
+            renderActiveTab();
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginError.hidden = true;
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: loginPassword.value })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) {
+                    loginError.textContent = data.error || 'Clave incorrecta.';
+                    loginError.hidden = false;
+                    return;
+                }
+                loginPassword.value = '';
+                btnLogout.hidden = false;
+                showEditor();
+                await loadDataFromServer();
+                setStatus('Sesión docente activa. Los cambios se guardan directo en datos.json.', 'is-ok');
+            } catch {
+                loginError.textContent = 'No se pudo conectar con servidor_aula.py.';
+                loginError.hidden = false;
+            }
+        });
+
+        btnLogout.addEventListener('click', async () => {
+            if (isDirty && !confirm('Hay cambios sin guardar. ¿Querés cerrar sesión igual?')) return;
+            await fetch('/api/logout', { method: 'POST' }).catch(() => {});
+            isDirty = false;
+            btnLogout.hidden = true;
+            showLogin();
+        });
+
+        window.addEventListener('beforeunload', (e) => {
+            if (isDirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        // Carga inicial
+        (async function initAdmin() {
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                // Primero chequeamos si estamos corriendo bajo servidor_aula.py (o .exe)
+                try {
+                    const estadoRes = await fetch('/api/estado', { cache: 'no-store' });
+                    if (estadoRes.ok) {
+                        const estado = await estadoRes.json();
+                        if (estado.servidorLocal) {
+                            isLocalServer = true;
+                            if (!estado.autenticado) {
+                                showLogin();
+                                return;
+                            }
+                            btnLogout.hidden = false;
+                            showEditor();
+                            await loadDataFromServer();
+                            setStatus('Sesión docente activa. Los cambios se guardan directo en datos.json.', 'is-ok');
+                            return;
+                        }
+                    }
+                } catch {
+                    // No está corriendo servidor_aula.py (por ejemplo GitHub Pages o python -m http.server)
+                }
+
+                // Modo estático por HTTP (GitHub Pages o http.server)
+                try {
+                    btnSaveServer.hidden = true;
+                    showEditor();
+                    await loadDataFromServer();
+                    setStatus('datos.json cargado (modo descarga).', 'is-ok');
+                    showNotice('Estás en modo estático (ej. GitHub Pages): para actualizar el portal, editá lo que necesites y tocá "Descargar datos.json". El guardado directo con clave funciona en servidor_aula.py.');
+                    return;
+                } catch {
+                    // Cae al aviso manual
+                }
+            }
+
+            btnSaveServer.hidden = true;
+            showEditor();
+            showNotice('Para empezar a editar, tocá "Abrir datos.json" arriba y elegí el archivo datos.json de la carpeta del proyecto.');
+            setStatus('Esperando que abras datos.json...');
+        })();
+    </script>
+</body>
+</html>

@@ -1290,3 +1290,22 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Enlace discreto de acceso docente en el pie de página */
+.footer-admin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: inherit;
+    opacity: 0.72;
+    text-decoration: none;
+    font-size: 0.8rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    transition: opacity var(--transition-fast);
+}
+
+.footer-admin-link:hover {
+    opacity: 1;
+}
