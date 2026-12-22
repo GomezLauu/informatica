@@ -315,6 +315,36 @@
         <div id="admin-notice" class="notice-box" hidden></div>
 
         <div id="admin-tabs" class="admin-tabs" role="tablist"></div>
+
+        <section id="new-course-box" class="editor-card" hidden>
+            <div class="editor-card-head">
+                <h2>Agregar nuevo año / curso</h2>
+                <button type="button" id="btn-cancel-new-course" class="btn-admin is-small">Cancelar</button>
+            </div>
+            <form id="new-course-form" class="field-grid">
+                <div class="field">
+                    <label for="nc-nav">Nombre en el menú (ej: 4° Año)</label>
+                    <input id="nc-nav" type="text" placeholder="4° Año" required>
+                </div>
+                <div class="field">
+                    <label for="nc-id">Identificador sin espacios (ej: 4to)</label>
+                    <input id="nc-id" type="text" placeholder="Se genera solo si lo dejás vacío">
+                    <span class="help-hint">Se usa en el link: <code>curso.html?id=4to</code></span>
+                </div>
+                <div class="field field-full">
+                    <label for="nc-title">Título del curso</label>
+                    <input id="nc-title" type="text" placeholder="Ej: Programación y Bases de Datos" required>
+                </div>
+                <div class="field field-full">
+                    <label for="nc-short">Resumen corto (para la página de inicio)</label>
+                    <textarea id="nc-short" placeholder="Ej: Armado de tablas, consultas y proyectos prácticos."></textarea>
+                </div>
+                <div class="field-full" style="display:flex; gap:0.5rem; justify-content:flex-end;">
+                    <button type="submit" class="btn-admin is-primary">Crear año</button>
+                </div>
+            </form>
+        </section>
+
         <div id="admin-content"></div>
         </div>
     </main>
@@ -363,6 +393,15 @@
             setStatus('Hay cambios sin guardar.', 'is-dirty');
         }
 
+        function slugifyCourseId(text) {
+            return String(text || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '')
+                .slice(0, 16);
+        }
+
         function buildTabs() {
             if (!portalData) return;
             const tabs = [
@@ -371,14 +410,21 @@
             ];
             tabsEl.innerHTML = tabs
                 .map((t) => `<button type="button" class="admin-tab ${t.id === activeTab ? 'is-active' : ''}" data-tab="${escapeAttr(t.id)}">${escapeAttr(t.label)}</button>`)
-                .join('');
+                .join('') + `<button type="button" id="btn-show-new-course" class="btn-admin is-small" style="align-self:center;">+ Agregar año</button>`;
 
             tabsEl.querySelectorAll('.admin-tab').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     activeTab = btn.dataset.tab;
+                    document.getElementById('new-course-box').hidden = true;
                     buildTabs();
                     renderActiveTab();
                 });
+            });
+
+            document.getElementById('btn-show-new-course')?.addEventListener('click', () => {
+                const box = document.getElementById('new-course-box');
+                box.hidden = !box.hidden;
+                if (!box.hidden) document.getElementById('nc-nav').focus();
             });
         }
 
@@ -632,13 +678,21 @@
                 })
                 .join('');
 
+            const courseHref = c.file || `curso.html?id=${encodeURIComponent(c.id)}`;
             contentEl.innerHTML = `
                 <section class="editor-card">
                     <div class="editor-card-head">
                         <h2>Datos principales de ${escapeAttr(c.yearBadge)}</h2>
-                        <a href="${escapeAttr(c.file)}" class="btn-admin is-small" target="_blank" rel="noopener">Abrir página ↗</a>
+                        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                            <button type="button" class="btn-admin is-small" data-action="move-course-left" ${cIdx === 0 ? 'disabled' : ''} title="Mover antes en el menú">← Antes</button>
+                            <button type="button" class="btn-admin is-small" data-action="move-course-right" ${cIdx === portalData.courses.length - 1 ? 'disabled' : ''} title="Mover después en el menú">Después →</button>
+                            <a href="${escapeAttr(courseHref)}" class="btn-admin is-small" target="_blank" rel="noopener">Abrir página ↗</a>
+                            <button type="button" class="btn-admin is-danger" data-action="del-course">Eliminar año</button>
+                        </div>
                     </div>
                     <div class="field-grid">
+                        ${fieldHtml('Nombre en el menú (ej: 4° Año)', c.navLabel || '', `${base}.navLabel`)}
+                        ${fieldHtml('Etiqueta del curso (ej: 4° AÑO)', c.yearBadge || '', `${base}.yearBadge`)}
                         ${fieldHtml('Título del curso', c.title, `${base}.title`, { full: true })}
                         ${fieldHtml('Resumen en la página de inicio', c.shortDesc, `${base}.shortDesc`, { type: 'textarea', full: true })}
                         ${fieldHtml('Descripción en la portada del curso', c.headerDesc, `${base}.headerDesc`, { type: 'textarea', full: true })}
@@ -672,6 +726,31 @@
                 </section>`;
 
             bindInputs();
+
+            contentEl.querySelector('[data-action="move-course-left"]')?.addEventListener('click', () => {
+                if (cIdx <= 0) return;
+                const [item] = portalData.courses.splice(cIdx, 1);
+                portalData.courses.splice(cIdx - 1, 0, item);
+                markDirty();
+                buildTabs();
+                renderCourseTab(courseId);
+            });
+            contentEl.querySelector('[data-action="move-course-right"]')?.addEventListener('click', () => {
+                if (cIdx >= portalData.courses.length - 1) return;
+                const [item] = portalData.courses.splice(cIdx, 1);
+                portalData.courses.splice(cIdx + 1, 0, item);
+                markDirty();
+                buildTabs();
+                renderCourseTab(courseId);
+            });
+            contentEl.querySelector('[data-action="del-course"]')?.addEventListener('click', () => {
+                if (!confirm(`¿Seguro que querés eliminar "${c.navLabel || c.yearBadge}"? Se puede deshacer cerrando sin guardar.`)) return;
+                portalData.courses.splice(cIdx, 1);
+                activeTab = 'general';
+                markDirty();
+                buildTabs();
+                renderActiveTab();
+            });
 
             contentEl.querySelector('[data-action="add-group"]')?.addEventListener('click', () => {
                 c.resourceGroups = c.resourceGroups || [];
@@ -763,6 +842,96 @@
                 renderCourseTab(activeTab);
             }
         }
+
+        document.getElementById('btn-cancel-new-course').addEventListener('click', () => {
+            document.getElementById('new-course-box').hidden = true;
+            document.getElementById('new-course-form').reset();
+        });
+
+        document.getElementById('new-course-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!portalData) return;
+
+            const navLabel = document.getElementById('nc-nav').value.trim();
+            const rawId = document.getElementById('nc-id').value.trim();
+            const title = document.getElementById('nc-title').value.trim();
+            const shortDesc = document.getElementById('nc-short').value.trim() || 'Contenidos, guías y trabajos prácticos del curso.';
+
+            const id = slugifyCourseId(rawId || navLabel);
+            if (!id) {
+                alert('Ingresá un identificador válido (ej: 4to, 6to).');
+                return;
+            }
+            if ((portalData.courses || []).some((c) => c.id === id)) {
+                alert(`Ya existe un año con el identificador "${id}". Probá con otro.`);
+                return;
+            }
+
+            const newCourse = {
+                id,
+                file: `curso.html?id=${id}`,
+                navLabel,
+                yearBadge: navLabel.toUpperCase(),
+                title,
+                shortDesc,
+                headerDesc: shortDesc,
+                overviewTitle: '¿Qué vamos a aprender?',
+                overviewText: 'Completá acá un resumen claro de los temas principales del año.',
+                pills: ['Tema 1', 'Tema 2'],
+                scheduleTitle: 'Cronograma General en Google Sheets',
+                scheduleDesc: `Entrá a la hoja de ${navLabel} para ver las fechas de clases, entregas y evaluaciones.`,
+                scheduleUrl: portalData.site?.scheduleUrl || 'PEGAR_LINK_DRIVE',
+                scheduleButton: 'Abrir Cronograma ↗',
+                searchPlaceholder: 'Filtrar temas o unidades...',
+                footerLabel: `${navLabel} · ${title}`,
+                resourcesHeading: 'Trabajos Prácticos y Material en Drive',
+                resourceGroups: [
+                    {
+                        code: 'DRIVE',
+                        title: 'Guías y archivos del curso',
+                        open: true,
+                        items: [
+                            {
+                                type: 'PDF · GUÍA',
+                                title: 'Guía de Trabajo',
+                                sidebarLabel: 'Guía del Curso',
+                                desc: 'Documento con explicaciones paso a paso y consignas.',
+                                url: 'PEGAR_LINK_DRIVE',
+                                localUrl: '',
+                                urlLabel: 'Abrir en Drive ↗'
+                            }
+                        ]
+                    }
+                ],
+                units: [
+                    {
+                        code: '01',
+                        sidebarLabel: '01. Primera unidad',
+                        title: 'Primera unidad',
+                        desc: 'Resumen corto de los temas de esta unidad.',
+                        open: true,
+                        topics: [
+                            {
+                                code: '1.1',
+                                title: 'Primer tema',
+                                summary: 'Explicación simple de lo que se ve en este tema.',
+                                tag: 'TEMA'
+                            }
+                        ]
+                    }
+                ]
+            };
+
+            portalData.courses = portalData.courses || [];
+            portalData.courses.push(newCourse);
+            activeTab = id;
+            markDirty();
+            document.getElementById('new-course-box').hidden = true;
+            document.getElementById('new-course-form').reset();
+            buildTabs();
+            renderActiveTab();
+            setStatus(`Año "${navLabel}" agregado. Acordate de guardar o descargar datos.json.`, 'is-ok');
+        });
 
         // Importar archivo manual
         document.getElementById('file-import').addEventListener('change', (e) => {

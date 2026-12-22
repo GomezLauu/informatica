@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso | Instituto Tecnológico San Bonifacio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/escudo-san-bonifacio.jpg" alt="Escudo del Instituto Tecnológico San Bonifacio" class="brand-logo">
+                <span class="brand-text">
+                    <span class="brand-inst">Instituto Tecnológico San Bonifacio</span>
+                    <span class="brand-dept">Departamento de Informática</span>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="index.html" class="nav-link">Inicio</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="course-shell">
+        <div class="course-topbar">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="index.html">inicio</a>
+                <span class="breadcrumb-sep">/</span>
+                <span>cursos</span>
+                <span class="breadcrumb-sep">/</span>
+                <span id="breadcrumb-course">Curso</span>
+            </nav>
+            <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-expanded="true" aria-controls="course-sidebar">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M9 3v18"/>
+                </svg>
+                <span class="sidebar-toggle-label">Ocultar índice</span>
+            </button>
+        </div>
+
+        <div id="course-layout" class="layout">
+            <aside id="course-sidebar" class="sidebar" aria-label="Índice del curso">
+                <div class="sidebar-inner"></div>
+            </aside>
+
+            <main class="content">
+                <header class="course-header">
+                    <h1>Cargando curso...</h1>
+                </header>
+
+                <section id="propositos" class="course-overview"></section>
+
+                <div class="schedule-banner"></div>
+
+                <section id="recursos" class="resources-block"></section>
+
+                <div class="course-section-head">
+                    <h2>Unidades y Contenidos</h2>
+                    <div class="accordion-controls">
+                        <button type="button" id="expand-all" class="btn-subtle">Expandir todo</button>
+                        <button type="button" id="collapse-all" class="btn-subtle">Contraer todo</button>
+                    </div>
+                </div>
+
+                <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="search" id="course-search" class="search-box" placeholder="Filtrar temas o unidades...">
+                    <kbd class="search-kbd">/</kbd>
+                </div>
+                <div id="empty-search" class="empty-search">No se encontraron temas que coincidan con tu búsqueda.</div>
+            </main>
+        </div>
+    </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba">
+        <span>↑</span>
+        <span>Volver arriba</span>
+    </button>
+
+    <footer>
+        <div class="footer-inner">
+            <span>Departamento de Informática</span>
+            <span>Instituto Tecnológico San Bonifacio</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

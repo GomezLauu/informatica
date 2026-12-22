@@ -1,0 +1,8 @@
+# Archivos locales y de seguridad (no subir a GitHub)
+admin_config.json
+datos.backup.json
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec

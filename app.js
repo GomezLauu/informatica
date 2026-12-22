@@ -30,12 +30,34 @@ function getIconSvg(name) {
 
 const CHEVRON_SVG = '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 
+function getCourseHref(course) {
+    if (course.file) return course.file;
+    return `curso.html?id=${encodeURIComponent(course.id)}`;
+}
+
+function renderNavbarFromData(data, activeCourseId) {
+    const nav = document.querySelector('.nav-links');
+    if (!nav || !Array.isArray(data.courses)) return;
+
+    const homeActive = !activeCourseId && Boolean(document.querySelector('.course-directory'));
+    const links = [
+        `<a href="index.html" class="nav-link${homeActive ? ' active' : ''}">Inicio</a>`,
+        ...data.courses.map((c) => {
+            const href = getCourseHref(c);
+            const isActive = activeCourseId === c.id;
+            return `<a href="${escapeHtml(href)}" class="nav-link${isActive ? ' active' : ''}">${escapeHtml(c.navLabel || c.yearBadge || c.id)}</a>`;
+        })
+    ];
+    nav.innerHTML = links.join('');
+}
+
 // Renderizado dinámico desde datos.json (solo cuando corre por HTTP/HTTPS: GitHub Pages o servidor/.exe local)
 function renderIndexFromData(data) {
     const site = data.site;
     const courses = data.courses;
     if (!site || !Array.isArray(courses)) return;
 
+    renderNavbarFromData(data, null);
     document.title = `${site.departmentShort} | ${site.institution}`;
 
     const heroTitle = document.querySelector('.hero-copy h1');
@@ -64,7 +86,7 @@ function renderIndexFromData(data) {
         directory.innerHTML = courses
             .map((c) => `
                 <li>
-                    <a href="${escapeHtml(c.file)}" class="course-row">
+                    <a href="${escapeHtml(getCourseHref(c))}" class="course-row">
                         <div class="course-row-main">
                             <div class="course-row-head">
                                 <span class="year-badge">${escapeHtml(c.yearBadge)}</span>
@@ -105,9 +127,22 @@ function renderIndexFromData(data) {
 function renderCourseFromData(data, courseId) {
     const course = (data.courses || []).find((c) => c.id === courseId);
     const site = data.site;
-    if (!course) return;
+    renderNavbarFromData(data, courseId);
+
+    if (!course) {
+        const header = document.querySelector('.course-header');
+        if (header) {
+            header.innerHTML = '<h1>Curso no encontrado</h1><p>Revisá el menú principal o agregá este año desde el Acceso docente.</p>';
+        }
+        return;
+    }
 
     document.title = `${course.navLabel} — ${course.title} | ${site?.institution || ''}`;
+
+    const breadcrumbCourse = document.getElementById('breadcrumb-course');
+    if (breadcrumbCourse) {
+        breadcrumbCourse.textContent = course.navLabel || course.yearBadge || course.id;
+    }
 
     // Header del curso
     const header = document.querySelector('.course-header');
@@ -297,6 +332,9 @@ function renderCourseFromData(data, courseId) {
 function detectCourseId() {
     const bodyCourse = document.body?.dataset?.course;
     if (bodyCourse) return bodyCourse;
+    const params = new URLSearchParams(window.location.search);
+    const paramId = params.get('id');
+    if (paramId) return paramId;
     const file = (window.location.pathname.split('/').pop() || '').toLowerCase();
     const match = file.match(/^(1ro|2do|3ro|5to)\.html$/);
     return match ? match[1] : null;
@@ -604,6 +642,8 @@ function initAdminFooterLink() {
                     renderCourseFromData(data, courseId);
                 } else if (document.querySelector('.course-directory')) {
                     renderIndexFromData(data);
+                } else {
+                    renderNavbarFromData(data, null);
                 }
             }
         } catch (err) {
